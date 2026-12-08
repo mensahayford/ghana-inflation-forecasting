@@ -2,7 +2,8 @@
 
 **Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
 **Stage:** DATASET RESEARCH, ACQUISITION AND FEASIBILITY ASSESSMENT
-**Status date:** 2026-12-01
+**Status date:** 2026-12-08
+**Public repository:** https://github.com/mensahayford/ghana-inflation-forecasting
 **Approval status:** The research topic has **NOT** yet been approved. No modelling, forecasting,
 dashboard or application work has been started and none may start without the user's explicit
 authorisation.
@@ -25,6 +26,7 @@ defend the topic academically has been produced.
 | Evidence that datasets align | **DONE** | `Documentation/Integration_Feasibility.md` |
 | Honest assessment of 1/3/6/12-month feasibility | **DONE** | `Documentation/Project_Data_Feasibility.md` §3 |
 | Feasibility report for academic presentation | **DONE** | `Documentation/Project_Data_Feasibility.md` |
+| Published, reproducible archive | **DONE** | https://github.com/mensahayford/ghana-inflation-forecasting (public) |
 
 Everything listed above is reproducible from the three notebooks, which run end-to-end with zero
 errors in the Anaconda base environment.

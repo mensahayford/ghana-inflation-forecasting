@@ -1,7 +1,8 @@
 # HANDOVER
 
 **Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
-**Written:** 2026-12-01
+**Written:** 2026-12-01 (updated 2026-12-08)
+**Public repository:** https://github.com/mensahayford/ghana-inflation-forecasting
 **Audience:** the next person or assistant who opens this folder with no knowledge of the previous
 conversation.
 
@@ -171,7 +172,34 @@ patching the `.ipynb` JSON by hand:
 
 ---
 
-## 9. What the user must decide before anything else happens
+## 9. Publishing updates
+
+The project is a git repository whose `main` branch tracks
+**https://github.com/mensahayford/ghana-inflation-forecasting** (public).
+
+```powershell
+git status                 # check what changed
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Rules that still apply when publishing:
+
+1. **Never commit a raw file you have modified.** `Data/Raw/` is immutable (`DECISIONS.md` D-012).
+2. **Do not strip notebook outputs to get a smaller commit.** The outputs are the validation
+   evidence. Re-execute instead, so the outputs match the code.
+3. **Keep the licence boundary intact.** `LICENSE` covers code only; `DATA_NOTICE.md` covers the data.
+   If you add a new third-party dataset, add its publisher and terms to `DATA_NOTICE.md` and its URL
+   to `Documentation/Source_Register.md`.
+4. **Do not commit credentials.** There is no `.env` in this project and there should never be one.
+5. **If the repository must become private** (for example because the institution treats public
+   release as prior publication), run
+   `gh repo edit mensahayford/ghana-inflation-forecasting --visibility private`.
+
+---
+
+## 10. What the user must decide before anything else happens
 
 1. Whether the DERIVED non-food reconstruction may be used (`DECISIONS.md` D-006).
 2. Whether to download the BoG Summary archive for 2024M08-2025M09 to close the T-bill/M2 gap.

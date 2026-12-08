@@ -6,6 +6,55 @@ Newest entry first. Every entry must be verifiable from files in the project fol
 
 ---
 
+## 2026-12-08 - Session 3: published to GitHub
+
+### Added - repository files
+- `README.md` - project summary, status banner, embedded coverage figure, repository map, quick
+  start, source table, verification results, the four findings a user must know before using the
+  data, usable sample sizes, horizon feasibility, licence pointer and citation.
+- `LICENSE` - MIT, covering code, notebooks and documentation only.
+- `DATA_NOTICE.md` - states that the raw datasets remain the property of GSS and the Bank of Ghana,
+  that they are reproduced unmodified with attribution for reproducibility, and that
+  `nonfood_reconstruction_derived.csv` is **derived, not observed**.
+- `.gitignore` - Python, Jupyter, OS and editor artefacts; explicitly notes that `Data/`,
+  `Documentation/`, `Notebooks/` and `Research/` are committed on purpose.
+- `.gitattributes` - line-ending normalisation; PDF, PNG and XLSX marked binary.
+
+### Changed - personal-path sanitisation
+The absolute path `C:\Users\zacka\...` appeared in six notebook output lines (a Windows username,
+not a secret, but it would have been public). The generators were changed to print paths relative
+to the project root, and all three notebooks were regenerated and re-executed:
+
+| Notebook | Change | Result |
+|---|---|---|
+| 01 | `print("Project root:", ROOT)` -> `print("Project folder:", ROOT.name)` | 19 cells, 0 errors |
+| 02 | `print(ROOT)` -> `print("Project folder:", ROOT.name)` | 20 cells, 0 errors |
+| 03 | four `print("saved", <abs path>)` -> `.relative_to(ROOT)` | 23 cells, 0 errors |
+
+Verified after re-execution: no occurrence of the username remains in any notebook, every code cell
+still has output, `validation_checks.csv` is unchanged at 17 PASS / 1 REVIEW / 0 FAIL / 6 other, and
+the panel is still 346 x 19 with 334 headline observations.
+
+### Added - publication
+- Repository created and pushed: **https://github.com/mensahayford/ghana-inflation-forecasting**
+  (public, default branch `main`, 95 files, 5.09 MB, topics: inflation, ghana, forecasting,
+  time-series, econometrics, dataset, open-data, bank-of-ghana).
+- A pre-push credential scan found no tokens, keys or passwords in any file.
+
+### Noted
+- `Ghana_Inflation_Analysis_and_Forecasting_Presentation_Guide.docx` (52 KB, created 2026-12-01) was
+  added to the project folder by the owner, not by this session. It was inspected before publication:
+  it contains no email address, phone number, student ID or institution name, and it is included in
+  the repository.
+
+### Deliberately not done
+- `yfinance` (installed in the Anaconda base environment) and `tfcausalimpact` (not installed) are
+  **not** used anywhere in the project. Rationale recorded in the session discussion: `yfinance` is a
+  non-official commercial source with no redistribution licence, and `tfcausalimpact` answers a
+  causal-inference question rather than the forecasting question this project asks.
+
+---
+
 ## 2026-12-01 - Session 2: validation, documentation and continuity files
 
 ### Added - notebooks

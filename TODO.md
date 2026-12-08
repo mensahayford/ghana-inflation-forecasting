@@ -53,6 +53,13 @@ not done in this stage.
 - [x] Build `Documentation/Dataset_Inventory.xlsx` (6 sheets, 19 datasets) from verified files only.
 - [x] Write the root continuity files `DECISIONS.md` (D-001..D-014), `DATA_INVENTORY.md`,
       `PROJECT_STATUS.md`, `TODO.md`, `CHANGELOG.md`, `HANDOVER.md`.
+- [x] Sanitise the local Windows username out of the notebook outputs (`print(ROOT)` ->
+      `print(ROOT.name)`, absolute `saved ...` paths -> paths relative to the project root) and
+      regenerate and re-execute all three notebooks.
+- [x] Add `README.md`, `LICENSE` (MIT, code only), `DATA_NOTICE.md` (data ownership),
+      `.gitignore` and `.gitattributes`.
+- [x] Initialise git, run a credential scan, and publish the project to
+      https://github.com/mensahayford/ghana-inflation-forecasting (public, `main`).
 
 ---
 
