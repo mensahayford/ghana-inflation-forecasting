@@ -1,0 +1,162 @@
+# DECISIONS
+
+Record of decisions that shape the project. Each entry states the decision, the date, the reason
+and the implications. **Do not reverse a decision silently.** If a decision needs to change, add a
+new entry that supersedes the old one and explain why.
+
+---
+
+## D-001 - Primary target is GSS monthly headline inflation (year-on-year)
+
+- **Date:** 2026-11-30
+- **Decision:** the prediction target is Ghana's monthly headline inflation rate (year-on-year, %),
+  sourced from the Ghana Statistical Service.
+- **Reason:** this is the series the research question names, it is published monthly, and it is
+  available for 1999M01-2026M10 without gaps.
+- **Implications:** food and non-food inflation are supporting variables only. Month-on-month
+  inflation is retained as a derived/verification series, not as the target.
+
+## D-002 - Monthly frequency only; no annual or quarterly series are converted
+
+- **Date:** 2026-11-30
+- **Decision:** the analysis panel contains only natively monthly series.
+- **Reason:** converting annual or quarterly data to monthly would create artificial observations
+  and would violate the project's data-integrity rules.
+- **Implications:** indicators that exist only at quarterly or annual frequency (e.g. GDP) are
+  excluded. Any future inclusion requires an approved, documented method.
+
+## D-003 - The GSS StatsBank PxWeb API is the only usable GSS channel
+
+- **Date:** 2026-11-30
+- **Decision:** GSS data are obtained through `https://statsbank.statsghana.gov.gh/api/v1/en`
+  (PxWeb), not through the legacy file/PDF URLs.
+- **Reason:** every legacy GSS file and PDF path tested returns HTTP 404, and the current GSS
+  website publishes news stubs without data files. The API returns complete, machine-readable tables.
+- **Implications:** the CPI series inherits the StatsBank update lag (last update 2026-02-05, data to
+  2026M01). The BoG Summary is used to extend it (D-004).
+
+## D-004 - The BoG Summary PDF may extend a series only after an exact overlap check
+
+- **Date:** 2026-11-30
+- **Decision:** the BoG *Summary of Economic and Financial Data* (November 2026) is used to extend
+  headline CPI, food CPI, non-food CPI, the 91-day bill and M2 to 2026M10, but only where the
+  overlap with GSS is exact or where no overlap exists and the extension is explicitly flagged.
+- **Reason:** headline and food CPI overlap GSS in 2025M10-2026M01 with a maximum difference of 0.0,
+  and the PDF monetary policy rate matches the MPC table in 13/13 months. This proves the
+  republication is faithful.
+- **Implications:** the T-bill and M2 extensions (2025M10-2026M10) have **no overlap** with GSS and
+  are labelled "unvalidated by overlap". The 2024M08-2025M09 gap is left missing.
+
+## D-005 - The GSS non-food block is excluded from 2021M01
+
+- **Date:** 2026-12-01
+- **Decision:** GSS non-food CPI (index and published rate) is not used from 2021M01 onward.
+  Non-food is taken from GSS for 1998M01-2020M12 and from the BoG Summary for 2025M10-2026M10;
+  2021M01-2025M09 is left missing and flagged.
+- **Reason:** two independent defects. (a) From 2021M01 the GSS non-food index equals the food index
+  in 61 of 61 months (within 0.15 index point). (b) The published non-food rate cannot be reconciled
+  with GSS's own headline and food rates: using the food weight estimated on 2019-2020 (0.4311),
+  the implied non-food rate differs from the published one by 9.0 pp on average and up to 21.0 pp.
+  The BoG republication confirms the reconstruction (max 0.36 pp) and contradicts the GSS column.
+- **Implications:** non-food analyses must handle the 57-month gap explicitly. Food inflation is
+  unaffected and remains complete.
+
+## D-006 - The non-food reconstruction is stored separately and is not merged
+
+- **Date:** 2026-12-01
+- **Decision:** a reconstructed non-food rate for 2021M01-2025M09 is saved in
+  `Data/Processed/nonfood_reconstruction_derived.csv`, labelled DERIVED, and is **not** part of the
+  analysis panel.
+- **Reason:** it is not an official observation. It is derived from the identity
+  `headline = 0.4311*food + 0.5689*non-food`, validated in-sample (max 0.15 pp) and out-of-sample
+  against the BoG republication (max 0.36 pp).
+- **Implications:** using it requires the supervisor's explicit approval. If approved, it is added
+  as a separate column with a clear `_derived` suffix and a status flag, never as official data.
+
+## D-007 - Policy rate uses the BoG MPC month-end convention from 2002M11
+
+- **Date:** 2026-12-01
+- **Decision:** `policy_rate` is the BoG MPC policy rate in force on the last day of each month,
+  available from 2002M11. Earlier values are left missing. The GSS "Monetary policy rate" column is
+  kept as `policy_rate_gss_legacy` for reference only.
+- **Reason:** the GSS and BoG series agree in 252 of 261 common months; the nine differences are
+  months in which the rate changed mid-month (GSS dates the rate to the start of the month). GSS
+  values before 2003 describe the earlier rediscount/prime-rate regime, which is a different
+  instrument and must not be merged into a single "policy rate" variable.
+- **Implications:** the sample for models that use the policy rate starts in 2002M11 (288 months).
+  A researcher who prefers the GSS convention can rebuild the series, but must not mix conventions.
+
+## D-008 - MPC table anomalies are corrected and documented, not silently fixed
+
+- **Date:** 2026-12-01
+- **Decision:** (a) Meeting 107 is kept twice, because the second row is the genuine emergency
+  meeting of 17 August 2022 (22.0%). De-duplication on `Meeting_No` is forbidden. (b) The effective
+  date of meeting 127 is corrected from the impossible "18 Sep 2025" to 26 November 2025.
+- **Reason:** the July 2022 meeting set 19.0% and the August 2022 emergency meeting set 22.0%; both
+  are real policy actions. Meeting 127 took place on 24-26 November 2025, so a September effective
+  date is impossible; the BoG Summary shows 21.5% for 2025M10 and 18.0% for 2025M11, which places
+  the change in November 2025.
+- **Implications:** both corrections are printed in notebook 02 and recorded here. The raw CSV is
+  untouched.
+
+## D-009 - Exchange rate: GSS history extended with the BoG portal monthly average
+
+- **Date:** 2026-12-01
+- **Decision:** `fx_usdghs_avg` is GSS 1972M06-2024M08 extended with the BoG portal monthly average
+  for 2024M09-2026M10. `fx_usdghs_eop` is BoG-only and therefore starts in 2019M01.
+- **Reason:** the two sources agree in 68 overlapping months with a maximum difference of 0.01 GHS,
+  so they measure the same thing. The GSS table stops in 2024M08.
+- **Implications:** the average rate is complete for the whole panel; the end-of-period rate is
+  missing before 2019 and must not be used for long-sample models.
+
+## D-010 - T-bill and M2 extensions are flagged as unvalidated
+
+- **Date:** 2026-12-01
+- **Decision:** the 91-day bill and M2 are extended with the BoG Summary for 2025M10-2026M10, and
+  the 2024M08-2025M09 gap is left missing.
+- **Reason:** there is no month covered by both GSS and the BoG Summary for these two series, so the
+  extension cannot be overlap-validated. Level continuity and unit consistency were checked instead.
+- **Implications:** every table and report that uses these series must state the gap and the
+  unvalidated extension. Filling the gap is a possible future task (BoG monthly Summary archive).
+
+## D-011 - The panel is a complete monthly grid with gaps left as missing values
+
+- **Date:** 2026-12-01
+- **Decision:** the analysis panel spans 1998M01-2026M10 (346 rows), one row per month, and every
+  unavailable value is `NaN`.
+- **Reason:** a regular time index is required for lagging, and leaving gaps as `NaN` is the only
+  honest representation. No interpolation, back-fill, forward-fill or repetition is permitted.
+- **Implications:** models must handle missing data explicitly (complete-case selection, or methods
+  that tolerate gaps). The complete-case counts are documented in `panel_complete_cases.csv`.
+
+## D-012 - Raw data are immutable; all work happens in separate layers
+
+- **Date:** 2026-11-30
+- **Decision:** files in `Data/Raw/` are never edited, renamed or deleted. Processed outputs go to
+  `Data/Processed/`, figures to `Documentation/figures/`, scripts to `Research/scripts/`, notebooks
+  to `Notebooks/`.
+- **Reason:** auditability and reproducibility.
+- **Implications:** fixing a parsing error means fixing the script and regenerating the processed
+  file, never editing the raw file.
+
+## D-013 - JupyterLab on the existing Anaconda installation is the analysis environment
+
+- **Date:** 2026-11-30
+- **Decision:** all interactive work runs in JupyterLab using the Anaconda base environment
+  (`C:\Users\zacka\anaconda3`, Python 3.12.7). No new environment is created and no package is
+  installed without explanation and approval.
+- **Reason:** the user's requirement, and it keeps the project reproducible on this machine.
+- **Implications:** `pypdf` is not installed in Anaconda. It was used once from the separate
+  `C:\Python314` interpreter to parse the BoG PDF, and the parsed output was saved so that the
+  notebooks do not need `pypdf`. If PDF parsing must be repeated inside Anaconda, `pypdf` would have
+  to be installed with the user's approval.
+
+## D-014 - Documentation is AI-independent and maintained every session
+
+- **Date:** 2026-11-30
+- **Decision:** the six root files (`TODO.md`, `PROJECT_STATUS.md`, `HANDOVER.md`, `DECISIONS.md`,
+  `DATA_INVENTORY.md`, `CHANGELOG.md`) are the single source of truth and are updated whenever the
+  project state changes.
+- **Reason:** the project must survive session loss, model changes and handover to another assistant.
+- **Implications:** no instruction may depend on conversation history. Every statement must be
+  verifiable from files in the project folder.

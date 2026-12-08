@@ -1,0 +1,20 @@
+﻿column,definition,units,source_and_notes
+date,calendar month (first day of month),YYYY-MM-DD,Panel key; monthly frequency
+cpi_all_index,"All products CPI, Ghana","index, 2021=100 (chain-linked)",GSS StatsBank; BoG republication for 2026M02+
+cpi_food_index,Food CPI,"index, 2021=100 (chain-linked)",GSS StatsBank; BoG republication for 2026M02+
+cpi_nonfood_index,Non-food CPI,"index, 2021=100 (chain-linked)",GSS to 2020M12; missing 2021M01-2025M09 (GSS block unusable: index duplicated from food); BoG republication 2025M10+
+headline_inflation_yoy,Headline inflation,"percent, year-on-year",PRIMARY TARGET. GSS; BoG republication 2026M02+
+headline_inflation_mom,Headline inflation,"percent, month-on-month",GSS; BoG republication 2026M02+
+food_inflation_yoy,Food inflation,"percent, year-on-year",GSS; BoG republication 2026M02+
+nonfood_inflation_yoy,Non-food inflation,"percent, year-on-year",Valid 1999M01-2020M12 and 2025M10+; missing 2021M01-2025M09
+ppi_all_index,"PPI, all industries",index (linked series),GSS StatsBank
+ppi_inflation_yoy,PPI inflation,"percent, year-on-year",GSS StatsBank
+ppi_inflation_mom,PPI inflation,"percent, month-on-month",GSS StatsBank
+fx_usdghs_avg,Interbank GHS/USD,"Ghana cedis per US dollar, monthly average",GSS to 2024M08; BoG portal average 2024M09+
+fx_usdghs_eop,Interbank GHS/USD,"Ghana cedis per US dollar, end of period",BoG portal (2019M01+)
+policy_rate,Monetary policy rate,percent per annum,"BoG MPC decisions, month-end convention, 2002M11+; missing before 2002M11"
+policy_rate_gss_legacy,GSS policy-rate column,percent per annum,Reference only: pre-2003 values are the earlier rediscount/prime-rate regime; not used in modelling
+tbill_91d,91-day Treasury bill rate,percent per annum,GSS to 2024M07; BoG Summary 2025M10+; gap 2024M08-2025M09
+m2_level_ghc,Broad money (M2),Ghana cedis,GSS to 2024M07; BoG Summary 2025M10+; gap 2024M08-2025M09
+m2_growth_yoy,M2 growth,"percent, year-on-year",Derived from m2_level_ghc (12-month difference)
+fx_depreciation_yoy,Exchange-rate depreciation,"percent, year-on-year",Derived from fx_usdghs_avg

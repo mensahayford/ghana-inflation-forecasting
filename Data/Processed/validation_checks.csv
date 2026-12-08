@@ -1,0 +1,25 @@
+﻿check,detail,verdict
+monthly continuity,346 rows for 346 expected months,PASS
+duplicate months,0 duplicates,PASS
+index sorted,True,PASS
+strictly positive level series,no non-positive values,PASS
+rates within plausible bounds,"min -11.1, max 80.5",PASS
+no infinite values,0 found,PASS
+overlap: headline CPI index,"4 months, max |diff| = 0.0000",PASS
+overlap: food CPI index,"4 months, max |diff| = 0.0000",PASS
+overlap: headline inflation y/y,"4 months, max |diff| = 0.0000",PASS
+overlap: food inflation y/y,"4 months, max |diff| = 0.0000",PASS
+overlap: non-food CPI index (raw GSS),"4 months, max |diff| = 56.5 index points",CONFIRMED DEFECT
+overlap: non-food inflation y/y (raw GSS),"4 months, max |diff| = 8.6 pp",CONFIRMED DEFECT
+overlap: monetary policy rate,"13 months, max |diff| = 0.00",PASS
+overlap: GHS/USD monthly average,"68 months, max |diff| = 0.0100 GHS",PASS
+overlap: 91-day T-bill,0 common months -> cannot be validated,NO OVERLAP
+overlap: broad money M2,0 common months -> cannot be validated,NO OVERLAP
+non-food index duplicated from food,61/61 months 2021M01-2026M01 within 0.15 index point,CONFIRMED DEFECT
+weighted-average identity holds 2019-2020,"food weight 0.431, max |residual| 0.15 pp",PASS
+published non-food rate inconsistent with headline and food,"max deviation 21.0 pp, mean 9.0 pp",CONFIRMED DEFECT
+reconstruction matches BoG non-food rates,"13 months, max |diff| = 0.36 pp",PASS
+headline y/y reproducible from the CPI index (2006-2026),"max |diff| 0.50 pp, consistent with 1-decimal index rounding",PASS
+headline y/y reproducible from the CPI index (1999-2005),max |diff| 2.10 pp (historical index splice points),REVIEW
+headline m/m reproducible from the CPI index (2006-2026),max |diff| 0.50 pp,PASS
+PPI y/y reproducible from the PPI index,"max |diff| 0.60 pp, consistent with 1-decimal index rounding",PASS

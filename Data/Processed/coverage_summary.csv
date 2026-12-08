@@ -1,0 +1,7 @@
+﻿dataset,frequency,start,end,observations,missing,note
+GSS CPI and inflation,Monthly,1998-01,2026-01,337,0,Complete monthly series; headline and food valid; non-food index defective 2021M01+
+GSS PPI,Monthly,2006-09,2026-10,242,0,Headline PPI complete; some industry series start later
+GSS exchange rates (interbank),Monthly,1972-06,2024-08,627,0,USD/GBP complete; EUR starts 1999
+GSS interest rates,Monthly,1971-01,2024-07,643,0,MPR and 91-day T-bill complete; pre-2002 MPR is the earlier policy instrument
+GSS monetary aggregates,Monthly,1999-01,2024-07,307,0,M1/M2 complete; values in Ghana cedis
+BoG Summary of Economic and Financial Data,Monthly (rolling 13 months),2025-10,2026-10,13,0,Official republication of GSS CPI; used to extend CPI beyond Jan 2026

@@ -1,0 +1,8 @@
+﻿feature_set,n_months,first,last
+CPI only (headline),334,1999-01,2026-10
+CPI + FX,334,1999-01,2026-10
+CPI + FX + policy rate,288,2002-11,2026-10
+CPI + FX + policy rate + T-bill,274,2002-11,2026-10
+CPI + FX + policy rate + T-bill + M2,274,2002-11,2026-10
+CPI + PPI,230,2007-09,2026-10
+Full set incl. PPI,216,2007-09,2026-10

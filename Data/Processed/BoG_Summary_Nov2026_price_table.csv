@@ -1,0 +1,118 @@
+﻿month,group,series,value
+2025:10,cpi_index,All Consumer Prices,257.0
+2025:11,cpi_index,All Consumer Prices,259.4
+2025:12,cpi_index,All Consumer Prices,261.7
+2026:01,cpi_index,All Consumer Prices,262.3
+2026:02,cpi_index,All Consumer Prices,264.4
+2026:03,cpi_index,All Consumer Prices,264.8
+2026:04,cpi_index,All Consumer Prices,267.3
+2026:05,cpi_index,All Consumer Prices,270.2
+2026:06,cpi_index,All Consumer Prices,270.8
+2026:07,cpi_index,All Consumer Prices,271.1
+2026:08,cpi_index,All Consumer Prices,268.5
+2026:09,cpi_index,All Consumer Prices,271.5
+2026:10,cpi_index,All Consumer Prices,271.1
+2025:10,cpi_index,Food Prices,284.9
+2025:11,cpi_index,Food Prices,287.9
+2025:12,cpi_index,Food Prices,291.0
+2026:01,cpi_index,Food Prices,294.3
+2026:02,cpi_index,Food Prices,295.0
+2026:03,cpi_index,Food Prices,294.2
+2026:04,cpi_index,Food Prices,296.6
+2026:05,cpi_index,Food Prices,302.6
+2026:06,cpi_index,Food Prices,302.7
+2026:07,cpi_index,Food Prices,302.3
+2026:08,cpi_index,Food Prices,294.6
+2026:09,cpi_index,Food Prices,298.9
+2026:10,cpi_index,Food Prices,292.9
+2025:10,cpi_index,Non-Food Prices,235.7
+2025:11,cpi_index,Non-Food Prices,237.7
+2025:12,cpi_index,Non-Food Prices,239.1
+2026:01,cpi_index,Non-Food Prices,237.8
+2026:02,cpi_index,Non-Food Prices,241.0
+2026:03,cpi_index,Non-Food Prices,241.7
+2026:04,cpi_index,Non-Food Prices,244.2
+2026:05,cpi_index,Non-Food Prices,245.2
+2026:06,cpi_index,Non-Food Prices,246.2
+2026:07,cpi_index,Non-Food Prices,247.4
+2026:08,cpi_index,Non-Food Prices,248.6
+2026:09,cpi_index,Non-Food Prices,250.2
+2026:10,cpi_index,Non-Food Prices,254.4
+2025:10,inflation_yoy,All Consumer Prices,8.0
+2025:11,inflation_yoy,All Consumer Prices,6.3
+2025:12,inflation_yoy,All Consumer Prices,5.4
+2026:01,inflation_yoy,All Consumer Prices,3.8
+2026:02,inflation_yoy,All Consumer Prices,3.3
+2026:03,inflation_yoy,All Consumer Prices,3.2
+2026:04,inflation_yoy,All Consumer Prices,3.4
+2026:05,inflation_yoy,All Consumer Prices,3.7
+2026:06,inflation_yoy,All Consumer Prices,5.3
+2026:07,inflation_yoy,All Consumer Prices,4.6
+2026:08,inflation_yoy,All Consumer Prices,5.0
+2026:09,inflation_yoy,All Consumer Prices,5.2
+2026:10,inflation_yoy,All Consumer Prices,5.5
+2025:10,inflation_yoy,Food Prices,9.5
+2025:11,inflation_yoy,Food Prices,6.6
+2025:12,inflation_yoy,Food Prices,4.9
+2026:01,inflation_yoy,Food Prices,3.9
+2026:02,inflation_yoy,Food Prices,2.4
+2026:03,inflation_yoy,Food Prices,2.3
+2026:04,inflation_yoy,Food Prices,2.2
+2026:05,inflation_yoy,Food Prices,3.3
+2026:06,inflation_yoy,Food Prices,3.9
+2026:07,inflation_yoy,Food Prices,3.1
+2026:08,inflation_yoy,Food Prices,3.0
+2026:09,inflation_yoy,Food Prices,4.0
+2026:10,inflation_yoy,Food Prices,2.8
+2025:10,inflation_yoy,Non-Food Prices,6.8
+2025:11,inflation_yoy,Non-Food Prices,6.1
+2025:12,inflation_yoy,Non-Food Prices,5.8
+2026:01,inflation_yoy,Non-Food Prices,3.8
+2026:02,inflation_yoy,Non-Food Prices,4.0
+2026:03,inflation_yoy,Non-Food Prices,3.9
+2026:04,inflation_yoy,Non-Food Prices,4.2
+2026:05,inflation_yoy,Non-Food Prices,4.1
+2026:06,inflation_yoy,Non-Food Prices,6.3
+2026:07,inflation_yoy,Non-Food Prices,6.1
+2026:08,inflation_yoy,Non-Food Prices,6.8
+2026:09,inflation_yoy,Non-Food Prices,6.2
+2026:10,inflation_yoy,Non-Food Prices,7.9
+2025:10,inflation_mom,All Consumer Prices,-0.4
+2025:11,inflation_mom,All Consumer Prices,0.9
+2025:12,inflation_mom,All Consumer Prices,0.9
+2026:01,inflation_mom,All Consumer Prices,0.2
+2026:02,inflation_mom,All Consumer Prices,0.8
+2026:03,inflation_mom,All Consumer Prices,0.1
+2026:04,inflation_mom,All Consumer Prices,0.9
+2026:05,inflation_mom,All Consumer Prices,1.1
+2026:06,inflation_mom,All Consumer Prices,0.2
+2026:07,inflation_mom,All Consumer Prices,0.1
+2026:08,inflation_mom,All Consumer Prices,-1.0
+2026:09,inflation_mom,All Consumer Prices,1.1
+2026:10,inflation_mom,All Consumer Prices,-0.1
+2025:10,inflation_mom,Food Prices,-0.9
+2025:11,inflation_mom,Food Prices,1.1
+2025:12,inflation_mom,Food Prices,1.1
+2026:01,inflation_mom,Food Prices,1.1
+2026:02,inflation_mom,Food Prices,0.2
+2026:03,inflation_mom,Food Prices,-0.3
+2026:04,inflation_mom,Food Prices,0.8
+2026:05,inflation_mom,Food Prices,2.0
+2026:06,inflation_mom,Food Prices,0.1
+2026:07,inflation_mom,Food Prices,-0.1
+2026:08,inflation_mom,Food Prices,-2.6
+2026:09,inflation_mom,Food Prices,1.5
+2026:10,inflation_mom,Food Prices,-2.0
+2025:10,inflation_mom,Non-Food Prices,0.0
+2025:11,inflation_mom,Non-Food Prices,0.8
+2025:12,inflation_mom,Non-Food Prices,0.6
+2026:01,inflation_mom,Non-Food Prices,-0.5
+2026:02,inflation_mom,Non-Food Prices,1.2
+2026:03,inflation_mom,Non-Food Prices,0.3
+2026:04,inflation_mom,Non-Food Prices,1.1
+2026:05,inflation_mom,Non-Food Prices,0.4
+2026:06,inflation_mom,Non-Food Prices,0.4
+2026:07,inflation_mom,Non-Food Prices,0.5
+2026:08,inflation_mom,Non-Food Prices,0.5
+2026:09,inflation_mom,Non-Food Prices,0.6
+2026:10,inflation_mom,Non-Food Prices,1.6

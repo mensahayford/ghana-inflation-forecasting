@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# Local scratch (never commit intermediate test files)
+scratch/
+*.tmp
+~$*.xlsx
+
+# NOTE: Data/, Documentation/, Notebooks/ and Research/ are committed on purpose.
+# Raw data are kept immutable and are part of the audit trail; processed outputs
+# are committed so the results can be inspected without re-running anything.
