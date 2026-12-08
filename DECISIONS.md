@@ -160,3 +160,78 @@ new entry that supersedes the old one and explain why.
 - **Reason:** the project must survive session loss, model changes and handover to another assistant.
 - **Implications:** no instruction may depend on conversation history. Every statement must be
   verifiable from files in the project folder.
+
+## D-015 - The modelling stage is authorised
+
+- **Date:** 2026-12-08
+- **Decision:** the project owner authorised the modelling stage on 2026-12-08, ending the
+  dataset-only restriction of AGENTS.md section 3.
+- **Reason:** the data stage definition of success was met (verified panel, documented sources,
+  feasibility report, public archive) and the owner asked for the model.
+- **Implications:** notebooks 04-06 may estimate models. The research question, the target and the
+  data remain unchanged. Dashboards, applications and deployment are still out of scope and still
+  need separate approval.
+
+## D-016 - Main feature set is inflation history, exchange rate and policy rate
+
+- **Date:** 2026-12-08
+- **Decision:** the main model uses headline inflation lags, the GHS/USD monthly average and the
+  monetary policy rate (1,082 usable horizon-origin rows). The 91-day bill and M2 are held
+  back as a robustness extension.
+- **Reason:** those three series have uninterrupted monthly coverage over the evaluation window,
+  whereas the bill and M2 have a 14-month gap (2024M08-2025M09, D-010) that would silently shorten
+  the sample and confound any model comparison.
+- **Implications:** every reported result is reproducible without the gap-affected series. The
+  robustness extension is optional and must be labelled as such.
+
+## D-017 - Horizons: 1 and 3 months are primary, 6 secondary, 12 descriptive
+
+- **Date:** 2026-12-08
+- **Decision:** claim 1-month and 3-month forecasts. Report 6 months as secondary with explicit
+  error bands. Treat 12 months as descriptive only, not as a forecast deliverable.
+- **Reason:** measured against a real-time benchmark, error grows from about 1.6 pp at 1 month to
+  about 7.0 pp at 12 months, and every model is at or worse than persistence at 12 months. At 12
+  months a year-on-year forecast requires predicting twelve months of cumulative price change with
+  no published base, which the data do not support.
+- **Implications:** the thesis must not present a 12-month forecast as an achievement.
+
+## D-018 - No neural networks and no derived non-food series
+
+- **Date:** 2026-12-08
+- **Decision:** no LSTM, GRU, MLP or transformer models. The derived non-food reconstruction
+  (D-006) is not used as a feature.
+- **Reason:** with roughly 280 usable monthly observations and three regime breaks, neural models
+  cannot be estimated or validated meaningfully; the tree ensembles already demonstrate that added
+  model capacity reduces accuracy. Food inflation, which is observed, already carries the
+  non-food signal that the reconstruction would supply.
+- **Implications:** if a neural model is ever added it must be presented as a negative-result
+  comparison, not as a candidate.
+
+## D-019 - Evaluation is rolling-origin with an embargo and formal tests
+
+- **Date:** 2026-12-08
+- **Decision:** every model is re-fitted at every monthly origin from 2010M01, on an expanding
+  window, using only pairs whose target month was published by the origin
+  (	arget_month <= origin - 1). Accuracy is reported as MAE, RMSE and MAE relative to
+  persistence, with a Diebold-Mariano test against persistence using a Newey-West variance with
+  h-1 lags and the Harvey-Leybourne-Newbold correction. Hyperparameters are fixed in advance.
+- **Reason:** overlapping year-on-year targets share information, so a random split leaks. A single
+  holdout would give one number with no sampling error. Fixed hyperparameters prevent the
+  evaluation window from becoming a tuning set.
+- **Implications:** no result may be reported from a model whose hyperparameters were chosen on the
+  evaluation window. Any later tuning requires a separate, earlier validation window.
+
+## D-020 - Benchmarks are computed from the published information set, not from the panel
+
+- **Date:** 2026-12-08
+- **Decision:** every benchmark is evaluated with the information available at the forecast origin.
+  In particular the real-time persistence benchmark is y(t-1), the newest rate GSS has released,
+  not y(t).
+- **Reason:** an exploratory figure computed during planning used y(t), which is published during
+  month 	+1 and was therefore unavailable at the origin. That understated the benchmark error by
+  20-45% and would have made every subsequent model look better than it is. The corrected benchmark
+  is recorded in Data/Processed/lookahead_benchmark_comparison.csv.
+- **Implications:** no benchmark, diagnostic or comparison may be quoted from notebook code that
+  indexes the panel at the origin month. The lag register in notebook 04
+  (Data/Processed/publication_lags.csv) is the reference, and notebook 06 section 4 quantifies the
+  size of the error the earlier approach would have introduced.

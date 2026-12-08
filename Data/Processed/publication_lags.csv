@@ -1,0 +1,6 @@
+﻿series,column,latest_offset_used,lag_months,justification
+headline_inflation_yoy,headline_inflation_yoy,-1,1,GSS release during the following month
+food_inflation_yoy,food_inflation_yoy,-1,1,GSS release during the following month
+cpi_all_index,cpi_all_index,-1,1,GSS release during the following month
+fx_usdghs_avg,fx_usdghs_avg,0,0,monthly average complete at month end
+policy_rate,policy_rate,0,0,MPC decision effective within the month

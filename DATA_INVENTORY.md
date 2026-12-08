@@ -1,7 +1,7 @@
 # DATA INVENTORY
 
 **Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-08
 **Machine-readable version:** `Documentation/Dataset_Inventory.xlsx` (sheets: Datasets, Variables,
 Validation, Coverage, Complete cases, Sources)
 
@@ -276,6 +276,46 @@ the analysis panel**; use requires approval (`DECISIONS.md` D-006).
 | `panel_missingness.csv` | Observed/missing counts and missing blocks per column |
 | `panel_complete_cases.csv` | Complete-case sample size for seven candidate feature sets |
 
+### Modelling-stage datasets (notebooks 04-06)
+
+### PRC-08 - `feature_matrix.csv` (ANALYSIS-READY, MODELLING CONTRACT)
+
+1,384 rows x 22 columns: 346 origins x 4 horizons. One row per (origin, horizon) with
+`target_month`, `y_target`, `base_known`, `base_term`, `base_yoy`, the 14 point-in-time features,
+and `usable_main`. Every feature is reproducible from data published by the origin month; this is
+asserted by the truncation test in notebook 04 (0 mismatches). `base_term` is `NaN` at h=12 by
+construction, because `CPI(t)` is unpublished at the origin.
+
+### PRC-09 - `embargo_audit.csv` (AUDIT TRAIL)
+
+786 rows: for every horizon and every month from 2010M01, the number of training pairs whose target
+was published by that origin, the last admissible training target, and the `evaluable` flag.
+
+### PRC-10 - `publication_lags.csv` (REFERENCE)
+
+5 rows: the lag assumption for each source series (CPI 1 month, food 1, CPI index 1, FX 0, policy 0)
+with the justification. Any new feature must be checked against this file.
+
+### PRC-11 - `forecast_log.csv` (PRIMARY MODELLING EVIDENCE)
+
+7,290 rows x 10 columns: `model, horizon, origin, target_month, y_true, y_hat, n_train, error,
+abs_error, sq_error`. Every forecast from notebooks 05, including the ones that performed badly.
+
+### PRC-12 - `forecast_scoreboard.csv` (HEADLINE RESULT)
+
+37 rows: MAE, RMSE, relative MAE against persistence, mean error and the Diebold-Mariano statistic
+and p-value, for every model and horizon.
+
+### PRC-13 - `scoreboard_by_regime.csv` (ROBUSTNESS)
+
+MAE relative to persistence for six models, split into 2010-2019, 2020-2021 pandemic, 2022-2023
+crisis and 2024-2026 disinflation, by horizon.
+
+### PRC-14 - `lookahead_benchmark_comparison.csv` (METHODOLOGICAL FINDING)
+
+4 rows: the persistence MAE computed with `y(t-1)` (correct) and with `y(t)` (look-ahead), and the
+percentage by which the look-ahead version understates the error. Basis of `DECISIONS.md` D-020.
+
 ---
 
 ## C. Figures (`Documentation/figures/`)
@@ -285,6 +325,9 @@ the analysis panel**; use requires approval (`DECISIONS.md` D-006).
 | `coverage_timeline.png` | Observation spans per series, 1998M01-2026M10 |
 | `missingness_heatmap.png` | Availability heatmap (dark = observed) |
 | `nonfood_defect.png` | Published vs implied non-food inflation, showing the 2021-2025 defect |
+| `fig_skill_by_horizon.png` | Forecast error relative to persistence, by horizon and model (notebook 06) |
+| `fig_forecast_vs_actual.png` | Actual vs persistence vs ridge, 1- and 3-month-ahead, 2018 onwards |
+| `fig_error_by_regime.png` | Error relative to persistence by inflation regime, at 1 and 3 months |
 
 ---
 

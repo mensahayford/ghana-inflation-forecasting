@@ -1,35 +1,33 @@
 # PROJECT STATUS
 
 **Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
-**Stage:** DATASET RESEARCH, ACQUISITION AND FEASIBILITY ASSESSMENT
+**Stage:** MODELLING (authorised 2026-12-08, `DECISIONS.md` D-015)
 **Status date:** 2026-12-08
 **Public repository:** https://github.com/mensahayford/ghana-inflation-forecasting
-**Approval status:** The research topic has **NOT** yet been approved. No modelling, forecasting,
-dashboard or application work has been started and none may start without the user's explicit
-authorisation.
+**Approval status:** The academic topic is **NOT** yet approved by the institution. The *modelling
+stage* is authorised by the project owner. No dashboard, application, API or deployment exists and
+none may start without explicit authorisation.
 
 ---
 
 ## 1. Where the project stands
 
-The current stage is **substantially complete**. A verified, documented monthly dataset now exists
-for the primary prediction target and for the main supporting indicators, and the evidence needed to
-defend the topic academically has been produced.
+Two stages are complete: the dataset stage and an initial modelling stage.
 
-| Deliverable required by the stage definition | State | Location |
+| Deliverable | State | Location |
 |---|---|---|
-| Verified primary Ghana inflation dataset | **DONE** | `Data/Processed/ghana_monthly_analysis_panel.csv`, `cpi_monthly.csv` |
-| Collection of relevant supporting datasets | **DONE** | same panel, `indicators_monthly.csv` |
-| Documented source for every dataset | **DONE** | `Documentation/Source_Register.md`, `DATA_INVENTORY.md` |
-| Dataset inventory | **DONE** | `Documentation/Dataset_Inventory.xlsx` (6 sheets, 19 datasets) |
-| Data quality and coverage report | **DONE** | `Documentation/Data_Quality_Report.md` |
-| Evidence that datasets align | **DONE** | `Documentation/Integration_Feasibility.md` |
-| Honest assessment of 1/3/6/12-month feasibility | **DONE** | `Documentation/Project_Data_Feasibility.md` §3 |
-| Feasibility report for academic presentation | **DONE** | `Documentation/Project_Data_Feasibility.md` |
-| Published, reproducible archive | **DONE** | https://github.com/mensahayford/ghana-inflation-forecasting (public) |
+| Verified primary Ghana inflation dataset | **DONE** | `Data/Processed/ghana_monthly_analysis_panel.csv` |
+| Supporting datasets with documented sources | **DONE** | same panel, `Documentation/Source_Register.md` |
+| Dataset inventory and quality reports | **DONE** | `Documentation/Dataset_Inventory.xlsx`, `Data_Quality_Report.md` |
+| Integration and feasibility evidence | **DONE** | `Documentation/Integration_Feasibility.md`, `Project_Data_Feasibility.md` |
+| Published, reproducible archive | **DONE** | https://github.com/mensahayford/ghana-inflation-forecasting |
+| Point-in-time feature matrix and embargo audit | **DONE** | `feature_matrix.csv`, `embargo_audit.csv`, `publication_lags.csv` |
+| Benchmarks and candidate models, scored out of sample | **DONE** | `forecast_log.csv`, `forecast_scoreboard.csv` |
+| Regime diagnostics and figures | **DONE** | `scoreboard_by_regime.csv`, `Documentation/figures/fig_*.png` |
+| Modelling report | **DONE** | `Documentation/Modelling_Report.md` |
+| Dashboard / application / deployment | **NOT STARTED** | requires separate authorisation |
 
-Everything listed above is reproducible from the three notebooks, which run end-to-end with zero
-errors in the Anaconda base environment.
+Six notebooks (01-06) run end to end with zero errors in the Anaconda base environment.
 
 ---
 
@@ -41,7 +39,7 @@ errors in the Anaconda base environment.
 | Shape | 346 rows x 19 columns (18 variables + `date`) |
 | Span | 1998M01 - 2026M10 (complete monthly grid) |
 | Primary target | `headline_inflation_yoy`, 334 observations (1999M01-2026M10), **no gaps** |
-| Supporting indicators | CPI index, food inflation, non-food inflation, PPI, GHS/USD (average and end-of-period), monetary policy rate, 91-day T-bill, M2 |
+| Supporting indicators | CPI index, food and non-food inflation, PPI, GHS/USD (average and end-of-period), policy rate, 91-day T-bill, M2 |
 | Imputation applied | **None.** Every gap is `NaN` and is registered in `panel_missingness.csv` |
 | Sources | GSS StatsBank (PxWeb API) + Bank of Ghana (Summary Nov-2026, portal tables, MPC decisions) |
 
@@ -49,82 +47,104 @@ errors in the Anaconda base environment.
 
 ## 3. Validation outcome
 
-`Data/Processed/validation_checks.csv` records 24 checks:
-
-* **17 PASS** - structure, continuity, positivity, cross-source overlaps, internal reproducibility.
-* **1 REVIEW** - the 1999-2005 year-on-year rate is not exactly reproducible from the chain-linked
-  CPI index (max 2.1 pp) because of historical index splice points. The published rate is
-  authoritative and is the target; this is documented, not hidden.
-* **6 other** - 4 confirmed source defects (the GSS non-food block, all traced to the same defect)
-  and 2 checks that cannot be run at all because the two sources never overlap (T-bill, M2).
-* **0 FAIL**.
-
-Key evidence:
+`Data/Processed/validation_checks.csv` records 24 checks: **17 PASS, 1 REVIEW, 0 FAIL**, plus
+6 that are neither (4 confirmed source defects, 2 checks that cannot run because the sources never
+overlap).
 
 * GSS and the BoG *Summary* agree to **0.0** on headline and food CPI in all four overlapping months.
 * The BoG MPC table and the BoG *Summary* agree to **0.00** on the policy rate in all 13 months.
 * GSS and the BoG portal agree to **0.01 GHS** on the GHS/USD monthly average across 68 months.
+* The feature matrix reproduces the published target exactly (max absolute difference 0.0).
 
 ---
 
-## 4. Known limitations (must be stated in the thesis)
+## 4. Modelling result (new)
+
+**Setup.** Target `headline_inflation_yoy` at horizons 1, 3, 6 and 12 months. Features: inflation
+history, GHS/USD and the policy rate. Rolling origin, expanding window, 190-201 evaluation origins
+per horizon from 2010M01, with an `h`-month embargo and fixed hyperparameters
+(`DECISIONS.md` D-016 to D-019).
+
+| Horizon | Best model | MAE | Persistence MAE | Gain | DM p-value |
+|---|---|---|---|---|---|
+| 1 month | ridge | 1.529 | 1.610 | 5.0% | 0.354 |
+| 3 months | base_drift | 2.776 | 2.862 | 3.0% | 0.746 |
+| 6 months | base_drift | 4.079 | 4.335 | 5.9% | 0.468 |
+| 12 months | persistence | 7.017 | 7.017 | none | - |
+
+**No model beats persistence by a statistically detectable margin at any horizon.** The gradient
+boosting and random forest models are 18-66% *worse* than persistence at every horizon. ARIMA on the
+price level is worse still at 3 and 6 months.
+
+**The pooled average hides a sign switch.** Split by regime, the same models are *worse* than
+persistence by up to 75% in the calm 2010-2019 period and *better* by 20-35% during the 2022-2026
+crisis and disinflation (`Data/Processed/scoreboard_by_regime.csv`). The two cancel. The result is
+therefore reported as **regime-dependent and unproven** - one episode of 30 months is not validation - rather
+than as a forecasting system.
+
+**The methodological finding.** The planning-stage exploratory benchmark used `y(t)`, which GSS has
+not published at the origin. Corrected, the persistence error at one month is 1.610 rather than 0.877
+- a 45.5% understatement. See `DECISIONS.md` D-020 and
+`Data/Processed/lookahead_benchmark_comparison.csv`.
+
+---
+
+## 5. Known limitations (must be stated in the thesis)
 
 | Limitation | Size | Handling |
 |---|---|---|
-| GSS non-food CPI defective from 2021M01 | 57 months missing | Excluded and flagged; BoG supplies 2025M10+; a DERIVED reconstruction is stored separately |
-| T-bill and M2 gap | 14 months (2024M08-2025M09) | Left missing; extensions flagged "unvalidated by overlap" |
-| Policy rate starts 2002M11 | 58 months | Sample for policy-rate models starts 2002M11 |
-| PPI starts 2006M09 | 104 months | Sample for PPI models starts 2007M09 |
-| End-of-period FX only from 2019M01 | 252 months | Average rate used as the main FX variable |
-| GSS StatsBank update lag | data to 2026M01 | BoG Summary extends CPI to 2026M10 |
-| Small sample for machine learning | 274-334 months | Parsimonious models, rolling-origin validation |
+| GSS non-food CPI defective from 2021M01 | 57 months missing | Excluded and flagged; BoG supplies 2025M10+; a DERIVED reconstruction is stored separately and is **not** used in any model |
+| T-bill and M2 gap | 14 months (2024M08-2025M09) | Left missing; excluded from the main model (D-016) |
+| Policy rate starts 2002M11 | 58 months | Usable modelling sample starts 2003M11 |
+| PPI starts 2006M09 | 104 months | Not used in the main model |
+| End-of-period FX only from 2019M01 | 252 months | Average rate used as the FX variable |
+| Small sample | 334 target observations; 60-273 training rows per origin | Fixed hyperparameters, no neural networks, rolling-origin validation |
+| No real-time data vintages | whole sample | The panel is a final-revision snapshot; revisions are not modelled |
+| Three regime breaks in the evaluation window | 2010-2026 | Reported separately by regime; no model transfers across them |
 
 ---
 
-## 5. Horizon feasibility (summary)
+## 6. Horizon verdicts
 
-| Horizon | Verdict | Usable target observations |
+| Horizon | Verdict | Evidence |
 |---|---|---|
-| 1 month | **Feasible and well supported** | 273-333 |
-| 3 months | **Feasible** | 271-331 |
-| 6 months | **Conditionally feasible** | 268-328 |
-| 12 months | **Conditionally feasible** | 262-322 |
-
-The 6- and 12-month horizons are numerically possible but depend on structural stability, which the
-2021-2023 shocks challenge. They should be presented as secondary/exploratory horizons with explicit
-error reporting, not as guaranteed deliverables.
+| 1 month | **Feasible.** Parity with persistence, error band about ±1.6 pp | No significant model gain, but the benchmark itself is useful |
+| 3 months | **Feasible.** Error band about ±2.9 pp | No significant model gain |
+| 6 months | **Secondary, conditional.** Error band about ±4.3 pp | Persistence only |
+| 12 months | **Not a forecast deliverable.** Error about ±7.0 pp against a standard deviation of 9.8 inside the evaluation window | Every model at or worse than persistence; no base term exists at the origin |
 
 ---
 
-## 6. What has explicitly NOT been done
+## 7. What has explicitly NOT been done
 
-* No model has been trained, estimated or evaluated.
-* No ARIMA, regression, machine-learning or deep-learning code exists.
-* No forecast has been produced.
 * No dashboard, application, API or deployment exists.
+* No neural network of any kind.
+* No hyperparameter tuning on the evaluation window.
+* No feature selection using out-of-sample results.
+* No derived or imputed value is used as a model input.
+* The derived non-food reconstruction is **not** part of the panel or of any model.
 * No annual or quarterly series has been converted to monthly.
-* No value has been interpolated, back-filled, forward-filled or repeated.
 * No raw file has been modified, renamed or deleted.
 
 ---
 
-## 7. Decisions awaiting the user
+## 8. Decisions awaiting the user
 
-1. **Approve or reject the DERIVED non-food reconstruction** for 2021M01-2025M09
-   (`Data/Processed/nonfood_reconstruction_derived.csv`, `DECISIONS.md` D-006). It is validated to
-   0.36 pp against the BoG republication but is not an official observation.
-2. **Decide whether to close the T-bill/M2 gap** by downloading the monthly BoG *Summary* archive for
-   2024M08-2025M09 (14 PDFs). This would upgrade those series from "unvalidated extension" to
-   "overlap-validated".
-3. **Confirm the horizon set** to be claimed in the proposal: 1 and 3 months unconditionally, and
-   6 and 12 months as conditional.
-4. **Confirm that the topic is approved**, which is the precondition for the modelling stage.
+1. **Approve or reject the DERIVED non-food reconstruction** (`DECISIONS.md` D-006). It is not used
+   in any model, so this no longer blocks analysis.
+2. **Decide whether to close the T-bill/M2 gap** by downloading the 14 monthly BoG *Summary* PDFs for
+   2024M08-2025M09. This would only matter if those series are added to the model.
+3. **Decide how to present the machine-learning result.** The tree ensembles underperform
+   persistence by 18-66%. The options are: present it as a negative result (current approach), change
+   the title, or add predictors that carry new information.
+4. **Confirm that the academic topic is approved.** This is still outstanding.
 
 ---
 
-## 8. Next stage (blocked until approval)
+## 9. Next stage (not authorised)
 
-When the user authorises the modelling stage, the entry point is
-`Data/Processed/ghana_monthly_analysis_panel.csv` plus the rules in
-`Documentation/Integration_Feasibility.md` §8 (publication-lag discipline, no forward filling, no
-look-ahead). Nothing else needs to be collected first.
+The only sensible next step for the modelling work is **more informative predictors** - fuel and
+utility prices, food production or rainfall, fiscal aggregates. Adding model capacity without adding
+information is exactly what this stage has shown not to work.
+
+The business-intelligence layer (dashboard) is a separate stage and requires separate approval.

@@ -28,15 +28,23 @@ is verifiable from files in the project folder.
 
 ## 2. Current state in one paragraph
 
-The dataset research and feasibility stage is **complete**. A verified monthly analysis panel exists
-at `Data/Processed/ghana_monthly_analysis_panel.csv` (346 rows x 19 columns = 18 variables plus
-`date`, 1998M01-2026M10), built
-only from official Ghanaian sources (GSS StatsBank and the Bank of Ghana), with the primary target
-`headline_inflation_yoy` complete for 1999M01-2026M10 (334 observations) and every gap left as
-`NaN`. The validation evidence is in `Data/Processed/validation_checks.csv` (17 PASS, 1 REVIEW,
-0 FAIL, 6 other). Four documentation reports and an Excel inventory have been produced. **No model
-has been trained and no forecast exists.** The topic is **not yet approved**, so the modelling stage
-must not begin without the user's explicit instruction.
+Two stages are **complete**: the dataset stage and an initial modelling stage.
+
+The dataset stage produced a verified monthly analysis panel at
+`Data/Processed/ghana_monthly_analysis_panel.csv` (346 rows x 19 columns = 18 variables plus `date`,
+1998M01-2026M10), built only from official Ghanaian sources (GSS StatsBank and the Bank of Ghana),
+with the primary target `headline_inflation_yoy` complete for 1999M01-2026M10 (334 observations) and
+every gap left as `NaN`. Validation evidence: `Data/Processed/validation_checks.csv` (17 PASS,
+1 REVIEW, 0 FAIL, 6 other).
+
+The modelling stage (authorised 2026-12-08, `DECISIONS.md` D-015) produced a point-in-time feature
+matrix, an embargo audit, a rolling-origin evaluation of five benchmarks and six model
+specifications, and a full scoreboard. **Result: no model beats the persistence benchmark by a
+statistically detectable margin at any horizon; the tree ensembles are 18-66% worse.** The report is
+`Documentation/Modelling_Report.md`.
+
+Nothing has been deployed. There is no dashboard and no application, and none may be built without
+explicit authorisation. The academic topic itself is **not yet approved**.
 
 ---
 
@@ -74,9 +82,21 @@ From the project root, in PowerShell:
 
 # 4. verify that every code cell actually ran
 & "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\nb_check.py" "Notebooks\03_validation_and_coverage.ipynb"
+
+# 5. build the targets and the point-in-time feature matrix (no model is fitted)
+& "$env:USERPROFILE\anaconda3\Scripts\jupyter-nbconvert.exe" --to notebook --execute --inplace `
+  "Notebooks\04_target_and_features.ipynb" --ExecutePreprocessor.timeout=300
+
+# 6. fit the benchmarks and the models (this takes 10-20 minutes; it refits at every origin)
+& "$env:USERPROFILE\anaconda3\Scripts\jupyter-nbconvert.exe" --to notebook --execute --inplace `
+  "Notebooks\05_benchmarks_and_models.ipynb" --ExecutePreprocessor.timeout=900
+
+# 7. diagnostics, regime split and figures
+& "$env:USERPROFILE\anaconda3\Scripts\jupyter-nbconvert.exe" --to notebook --execute --inplace `
+  "Notebooks\06_results_and_diagnostics.ipynb" --ExecutePreprocessor.timeout=300
 ```
 
-### Two traps that will waste your time
+### Three traps that will waste your time
 
 1. **`jupyter-nbconvert.exe` returns exit code 1 even when it succeeds**, because it writes progress
    to stderr and PowerShell treats that as a native-command error. **Do not trust the exit code.**
@@ -85,6 +105,12 @@ From the project root, in PowerShell:
 2. **nbconvert aborts silently on a cell error**: no outputs are written at all and the notebook file
    keeps its previous content. If `nb_check.py` reports `outputs 0` for every cell, a cell failed.
    Re-run without `--inplace` (or with `--stdout`) to see the traceback.
+3. **Do not delete the `os.environ["OMP_NUM_THREADS"] = "1"` line at the top of notebook 05.** Without
+   it, scikit-learn's tree ensembles make joblib query the Windows processor, which fails and prints
+   a warning whose traceback contains this machine's Anaconda path. It is harmless to the numbers but
+   it publishes a local filesystem path, and `warnings.filterwarnings` does **not** suppress the
+   traceback - only the OpenMP pin does. Notebooks 05 and 06 are scanned for path leaks before
+   publication.
 
 Notebooks resolve the project root as
 `Path.cwd().parent if Path.cwd().name == "Notebooks" else Path.cwd()`, so they work whether they are
@@ -98,6 +124,9 @@ patching the `.ipynb` JSON by hand:
 ```powershell
 & "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\build_notebook_02.py"
 & "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\build_notebook_03.py"
+& "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\build_notebook_04.py"
+& "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\build_notebook_05.py"
+& "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\build_notebook_06.py"
 & "$env:USERPROFILE\anaconda3\python.exe" "Research\scripts\build_inventory.py"
 ```
 
@@ -118,11 +147,19 @@ patching the `.ipynb` JSON by hand:
 | `Data/Processed/panel_data_dictionary.csv` | Definition, units and source of every column | Reference |
 | `Data/Processed/nonfood_reconstruction_derived.csv` | **DERIVED** non-food for 2021M01-2025M09 | **NOT official; not in the panel** |
 | `Data/Processed/BoG_Summary_Nov2026_*.csv` | Parsed BoG PDF tables | Validated |
+| `Data/Processed/feature_matrix.csv` | Point-in-time features and targets, 4 horizons x 346 origins | **Contract for the models** |
+| `Data/Processed/embargo_audit.csv` | Training pairs legitimately available at every origin | Audit trail |
+| `Data/Processed/publication_lags.csv` | The lag assumption for each source series | Reference |
+| `Data/Processed/forecast_log.csv` | Every forecast, with origin, target, truth and error | **Primary modelling evidence** |
+| `Data/Processed/forecast_scoreboard.csv` | MAE, RMSE, relative MAE, DM test per model and horizon | Headline result |
+| `Data/Processed/scoreboard_by_regime.csv` | Same, split by inflation regime | Robustness |
+| `Data/Processed/lookahead_benchmark_comparison.csv` | The cost of using unpublished data, by horizon | Methodological finding |
+| `Documentation/Modelling_Report.md` | The modelling report | Read this first for results |
 | `Documentation/Dataset_Inventory.xlsx` | 6-sheet inventory | Reference |
 
 ---
 
-## 6. The five things most likely to be misunderstood
+## 6. The seven things most likely to be misunderstood
 
 1. **The GSS non-food series is broken, not the panel.** From 2021M01 the GSS non-food CPI index
    equals the food index in 61 of 61 months, and the published non-food rate disagrees with GSS's own
@@ -141,6 +178,16 @@ patching the `.ipynb` JSON by hand:
    "unvalidated by overlap" in any table or report (`DECISIONS.md` D-010).
 5. **No value anywhere has been imputed.** Gaps are `NaN` by design. Do not forward-fill,
    interpolate, or repeat a value to make a merge or a model work (`DECISIONS.md` D-011).
+6. **The persistence benchmark is `y(t-1)`, not `y(t)`.** GSS publishes month `m` during month `m+1`,
+   so at the end of month `t` the newest available rate is `y(t-1)`. Using `y(t)` understates the
+   one-month benchmark error by 45.5% and makes every model look better than it is
+   (`DECISIONS.md` D-020). If you write a new diagnostic, check it against
+   `Data/Processed/publication_lags.csv` first.
+7. **The modelling result is a negative one, and it matters.** No model beats persistence at any
+   horizon with statistical significance, and the tree ensembles are 18-66% worse. But the error is
+   **regime-dependent**: the same models lose to persistence in the calm 2010s and beat it by 20-35%
+   in 2022-2026. Do not "fix" this by tuning on the evaluation window, dropping the models that
+   failed, or reporting only the recent regime; all three would invalidate the scoreboard.
 
 ---
 

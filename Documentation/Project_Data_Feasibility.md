@@ -2,7 +2,10 @@
 
 **Project title:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
 **Prepared:** 2026-12-01
-**Status:** dataset research and feasibility stage complete; no model has been trained.
+**Status:** dataset research and feasibility stage complete. The modelling stage followed on
+2026-12-08; its results are in `Documentation/Modelling_Report.md`. This document is retained as the
+feasibility assessment written before any model was estimated, and its verdicts are cross-referenced
+there rather than rewritten.
 
 ---
 

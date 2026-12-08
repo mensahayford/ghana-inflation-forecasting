@@ -1,11 +1,11 @@
 # Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
 
-**Status: dataset research and feasibility stage complete. No model has been trained, no forecast
-has been produced, and the research topic is not yet approved for the modelling stage.**
+**Status: dataset stage complete; initial modelling stage complete. The result is a negative one —
+no model beats the persistence benchmark by a statistically detectable margin at any horizon.**
 
-This repository contains a verified, fully documented monthly macroeconomic dataset for Ghana and
-the evidence supporting its feasibility for inflation forecasting at 1-, 3-, 6- and 12-month
-horizons.
+This repository contains a verified, fully documented monthly macroeconomic dataset for Ghana, the
+evidence supporting its feasibility for inflation forecasting at 1-, 3-, 6- and 12-month horizons,
+and a rolling-origin evaluation of five benchmarks and six model specifications on that data.
 
 ---
 
@@ -30,11 +30,11 @@ are documented rather than filled.
 | Path | What is there |
 |---|---|
 | `Data/Raw/` | The 12 source files exactly as downloaded. Never modified, never overwritten. |
-| `Data/Processed/` | Analysis-ready outputs: the panel, the CPI block, the indicator block, the validation register, the missingness register |
+| `Data/Processed/` | Analysis-ready outputs: the panel, the CPI block, the indicator block, the validation register, the missingness register, the feature matrix, the forecast log and the scoreboard |
 | `Data/Reference/` | Text extraction of the BoG PDF, kept for audit |
-| `Notebooks/` | Three executed notebooks: inspection, panel construction, validation |
-| `Documentation/` | Source register, data-quality report, integration feasibility, academic feasibility report, Excel inventory, figures |
-| `Research/` | Investigation narrative and the reproducible scripts that downloaded and parsed everything |
+| `Notebooks/` | Six executed notebooks: inspection, panel construction, validation, targets and features, benchmarks and models, results and diagnostics |
+| `Documentation/` | Source register, data-quality report, integration feasibility, academic feasibility report, modelling report, Excel inventory, figures |
+| `Research/` | Investigation narrative and the reproducible scripts that downloaded, parsed and generated everything |
 | `*.md` (root) | Project governance: decisions, inventory, status, TODO, changelog, handover |
 
 ---
@@ -43,13 +43,14 @@ are documented rather than filled.
 
 ```bash
 python -m venv .venv && . .venv/Scripts/activate    # Windows
-pip install pandas numpy matplotlib openpyxl jupyterlab
+pip install pandas numpy matplotlib openpyxl scikit-learn statsmodels scipy jupyterlab
 
 jupyter lab Notebooks/01_data_inspection.ipynb
 ```
 
-Run the notebooks in order (`01` → `02` → `03`). They read only `Data/Raw/` and write only to
-`Data/Processed/` and `Documentation/figures/`. All three run end to end with zero errors.
+Run the notebooks in order (`01` → `06`). They read only `Data/Raw/` and the processed exports, and
+write only to `Data/Processed/` and `Documentation/figures/`. All six run end to end with zero
+errors. Notebook 05 refits every model at every monthly origin and takes 10-20 minutes.
 
 The panel is a plain CSV, so it can also be used directly:
 
@@ -125,16 +126,53 @@ Months in which all listed variables are observed (`Data/Processed/panel_complet
 
 ---
 
+## Modelling result
+
+Rolling-origin evaluation, monthly origins from 2010M01, expanding window, `h`-month embargo, no
+hyperparameter tuning. MAE in percentage points.
+
+| Horizon | Best model | MAE | Persistence MAE | Gain | Diebold–Mariano p |
+|---|---|---|---|---|---|
+| 1 month | ridge | 1.529 | 1.610 | 5.0% | 0.354 |
+| 3 months | base_drift | 2.776 | 2.862 | 3.0% | 0.746 |
+| 6 months | base_drift | 4.079 | 4.335 | 5.9% | 0.468 |
+| 12 months | persistence | 7.017 | 7.017 | none | — |
+
+![Percentage improvement over persistence, by horizon](Documentation/figures/fig_skill_by_horizon.png)
+
+Above zero is better than persistence. Only `ridge` clears it at one month (by 5%), and `base_drift`
+clears it modestly at 3 and 6 months. The tree ensembles sit far below zero at every horizon.
+
+**No model beats persistence by a statistically detectable margin at any horizon.** Gradient
+boosting and random forests are 18–66% *worse* than persistence; ARIMA is worse at 3 and 6 months.
+`base_drift` and `drift_only` are algebraic restatements of persistence, not independent competitors —
+the index-based version differs from the published rate by a median of 0.06 pp.
+
+That average hides a sign switch. Split by regime, the same models are **worse** than persistence by
+up to 75% in the calm 2010–2019 period and **better** by 20–35% during the 2022–2026 crisis and
+disinflation. The two cancel. The relationship is regime-dependent and, with one episode of evidence,
+unproven — not a forecasting system.
+
+One methodological finding is worth more than the scoreboard: the planning-stage exploratory
+benchmark used `y(t)`, which GSS has not published at the origin. Corrected to `y(t-1)`, the
+one-month persistence error is 1.610 instead of 0.877 — a **45.5% understatement**.
+
+Full detail, including the look-ahead exhibit and the regime split:
+`Documentation/Modelling_Report.md`.
+
+---
+
 ## Horizon feasibility
 
-| Horizon | Verdict |
-|---|---|
-| 1 month | Feasible and well supported |
-| 3 months | Feasible |
-| 6 months | Conditionally feasible — depends on structural stability |
-| 12 months | Conditionally feasible — exploratory, with explicit error reporting |
+| Horizon | Verdict | Error band |
+|---|---|---|
+| 1 month | Feasible and well supported | about ±1.6 pp |
+| 3 months | Feasible | about ±2.9 pp |
+| 6 months | Conditionally feasible — depends on structural stability | about ±4.3 pp |
+| 12 months | **Not a forecast deliverable** — no model beats persistence | about ±7.0 pp |
 
-Reasoning and the full risk assessment: `Documentation/Project_Data_Feasibility.md`.
+Reasoning and the full risk assessment: `Documentation/Project_Data_Feasibility.md` and
+`Documentation/Modelling_Report.md`.
 
 ---
 
@@ -151,14 +189,15 @@ publishers and are included here so that the results can be reproduced. See `DAT
 
 ```
 Mensah, H. (2026). Ghana Inflation Analysis and Forecasting Using Business Intelligence and
-Machine Learning: verified monthly dataset and feasibility assessment (Version 1.0) [Data set
-and code]. GitHub. https://github.com/mensahayford/ghana-inflation-forecasting
+Machine Learning: verified monthly dataset and rolling-origin forecast evaluation [Data set and
+code]. GitHub. https://github.com/mensahayford/ghana-inflation-forecasting
 ```
 
 ---
 
 ## A note on scope
 
-This repository stops at data. There is no model, no forecast, no dashboard, no application and no
-deployment, and none of those may be added without the project owner's explicit authorisation. The
-`TODO.md` and `PROJECT_STATUS.md` files record exactly what is and is not done.
+This repository stops at data and an evaluation of models on that data. There is no dashboard, no
+application, no deployment and no automated forecast service, and none of those may be added without
+the project owner's explicit authorisation. The `TODO.md` and `PROJECT_STATUS.md` files record
+exactly what is and is not done.

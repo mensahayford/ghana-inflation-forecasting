@@ -6,6 +6,120 @@ Newest entry first. Every entry must be verifiable from files in the project fol
 
 ---
 
+## 2026-12-08 - Session 4: modelling stage opened, and a benchmark error corrected
+
+### Added - decisions
+`DECISIONS.md` now carries D-015 to D-020: the stage authorisation, the main feature set, the
+horizon claim, the exclusion of neural networks and of the derived non-food series, the
+rolling-origin evaluation protocol, and the rule that every benchmark is computed from the
+published information set.
+
+### Added - Notebooks 04, 05 and 06
+
+| Notebook | Cells | What it does | Files written |
+|---|---|---|---|
+| `04_target_and_features.ipynb` | 23 | targets for h=1/3/6/12, publication-lag register (CPI 1, FX 0, policy 0), point-in-time feature matrix, embargo audit, truncation leakage test | `feature_matrix.csv` (1,384 rows), `embargo_audit.csv` (786 rows), `publication_lags.csv` |
+| `05_benchmarks_and_models.ipynb` | 20 | 5 benchmarks and 6 model specifications refitted at every monthly origin from 2010M01; MAE, RMSE, relative MAE, Diebold-Mariano | `forecast_log.csv` (7,290 rows), `forecast_scoreboard.csv` |
+| `06_results_and_diagnostics.ipynb` | 20 | error by inflation regime, three figures, look-ahead exhibit | `scoreboard_by_regime.csv`, `lookahead_benchmark_comparison.csv`, `fig_skill_by_horizon.png`, `fig_forecast_vs_actual.png`, `fig_error_by_regime.png` |
+
+All three execute with zero errors. The leakage test in notebook 04 rebuilds every feature row from a
+panel truncated to the origin month and finds **0 mismatches** across 4 origins x 4 horizons x 17
+features.
+
+### Added - documentation
+- `Documentation/Modelling_Report.md` - full report: information set, evaluation design, benchmarks,
+  models, results by horizon, interpretation, look-ahead correction, limitations, reproduction steps.
+- `Documentation/figures/` - three new figures.
+
+### Changed - the benchmark that was quoted during planning was wrong
+An exploratory diagnostic computed during planning reported a persistence MAE of about 1.3
+percentage points at one month. It used `y(t)` - the inflation rate for the origin month itself -
+which GSS publishes during the following month and which therefore did not exist when the forecast
+would have been made.
+
+Recomputed on the same evaluation window:
+
+| Horizon | Correct (`y(t-1)`) | Look-ahead (`y(t)`) | Error understated by |
+|---|---|---|---|
+| 1 | 1.610 | 0.877 | 45.5% |
+| 3 | 2.862 | 2.284 | 20.2% |
+| 6 | 4.335 | 3.851 | 11.2% |
+| 12 | 7.017 | 6.603 | 5.9% |
+
+Recorded as `DECISIONS.md` D-020, quantified in notebook 06 section 4, and stored in
+`Data/Processed/lookahead_benchmark_comparison.csv`. The earlier figure appeared only in
+conversation and in no committed file, so no document had to be retracted.
+
+### Found - the index and the published rate are not numerically identical
+
+The consistency check between `drift_only` (computed from `cpi_all_index`) and `persistence`
+(computed from `headline_inflation_yoy`) was expected to return zero. It does not: across 786
+evaluable pairs the two differ by a median of 0.055 pp, a 90th percentile of 0.149 pp and a maximum
+of 0.319 pp at origin 2010M04.
+
+The cause is index precision rather than a data defect. The published index carries one decimal, and
+near 2010 the index level is about 29, so a single 0.1 step is roughly 0.4% of the level - about
+0.4 pp of a 20% year-on-year rate. The gap shrinks as the index level rises.
+
+The earlier draft of the report claimed the two "agree to within rounding". That claim was
+unsupported and has been replaced with the measured distribution, in the report (section 5) and in
+notebook 05. The effect on results is negligible - `drift_only` scores 1.613 against persistence's
+1.610 at one month - but the claim is now bounded by a number rather than an assumption.
+
+### Corrected - four claims in the first draft of the report
+
+A line-by-line audit of the report against `forecast_scoreboard.csv` and the panel found four
+statements that were not supported by the numbers:
+
+| Claim in the draft | What the data show |
+|---|---|
+| "Both ensembles are significantly worse at every horizon (p < 0.01)" | Significant at 1, 3 and 6 months; at 12 months `hist_gb` p = 0.210 and `random_forest` p = 0.089, so "worse but not distinguishable" |
+| "Error scales roughly as the square root of the horizon" | 4.36x error for a 12x horizon; a square root would give 3.5x. Replaced with the measured ratios |
+| "12-month error is close to the series spread of 12" | That 12 is the full-sample standard deviation, inflated by 1999-2001. Inside the evaluation window it is 9.83 |
+| "an episode of about 30 months, about 340 forecast points" | 34 months, 34 forecasts per horizon, 136 per model |
+
+Every p-value quoted in the report now matches `forecast_scoreboard.csv` exactly, and every quoted
+MAE and regime value was checked against the CSVs by script (0 mismatches).
+
+### Result
+
+| Horizon | Best model | MAE | Persistence MAE | Gain | DM p-value |
+|---|---|---|---|---|---|
+| 1 | ridge | 1.529 | 1.610 | 5.0% | 0.354 |
+| 3 | base_drift | 2.776 | 2.862 | 3.0% | 0.746 |
+| 6 | base_drift | 4.079 | 4.335 | 5.9% | 0.468 |
+| 12 | persistence | 7.017 | 7.017 | none | - |
+
+**No model beats persistence at any horizon by a statistically detectable margin.** The tree
+ensembles are 18-66% worse than persistence; ARIMA is worse at 3 and 6 months and biased upward by
+8.1 pp at 6 months.
+
+### Added - regime analysis, and the finding it produced
+
+Splitting the same forecasts by the month the outcome materialised (`scoreboard_by_regime.csv`)
+showed that the pooled average hides a **sign switch**:
+
+| Regime | ridge at h=1 | base_drift at h=1 |
+|---|---|---|
+| 2010-2019 calm | 1.02 (worse) | 1.75 (worse) |
+| 2020-2021 pandemic | 1.12 (worse) | 0.96 (better) |
+| 2022-2023 crisis | 0.95 (better) | 0.72 (better) |
+| 2024-2026 disinflation | 0.80 (better) | 0.69 (better) |
+
+The models lose to persistence in calm periods and beat it by 20-35% during the 2022-2026 cycle.
+The two cancel, which is why the pooled DM test finds nothing. The report states the result as
+**regime-dependent and unproven**, not as a forecasting system, because 2024-2026 is one episode of
+about 30 months rather than a repeated experiment.
+
+### Deliberately not done
+- No hyperparameter tuning on the evaluation window.
+- No feature selection using out-of-sample performance.
+- No neural network (`DECISIONS.md` D-018).
+- No model was dropped from the scoreboard because it performed badly.
+- No dashboard or application.
+
+---
+
 ## 2026-12-08 - Session 3: published to GitHub
 
 ### Added - repository files
