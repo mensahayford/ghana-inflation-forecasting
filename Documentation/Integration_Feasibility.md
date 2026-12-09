@@ -1,6 +1,6 @@
 # Integration Feasibility
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Question answered:** can the verified datasets be aligned into one legitimate monthly analysis
 dataset without inventing observations or leaking future information?
 **Prepared:** 2026-12-01

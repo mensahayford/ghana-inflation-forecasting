@@ -212,7 +212,7 @@ new entry that supersedes the old one and explain why.
 - **Date:** 2026-12-08
 - **Decision:** every model is re-fitted at every monthly origin from 2010M01, on an expanding
   window, using only pairs whose target month was published by the origin
-  (	arget_month <= origin - 1). Accuracy is reported as MAE, RMSE and MAE relative to
+  (target_month <= origin - 1). Accuracy is reported as MAE, RMSE and MAE relative to
   persistence, with a Diebold-Mariano test against persistence using a Newey-West variance with
   h-1 lags and the Harvey-Leybourne-Newbold correction. Hyperparameters are fixed in advance.
 - **Reason:** overlapping year-on-year targets share information, so a random split leaks. A single
@@ -228,10 +228,76 @@ new entry that supersedes the old one and explain why.
   In particular the real-time persistence benchmark is y(t-1), the newest rate GSS has released,
   not y(t).
 - **Reason:** an exploratory figure computed during planning used y(t), which is published during
-  month 	+1 and was therefore unavailable at the origin. That understated the benchmark error by
+  month t+1 and was therefore unavailable at the origin. That understated the benchmark error by
   20-45% and would have made every subsequent model look better than it is. The corrected benchmark
   is recorded in Data/Processed/lookahead_benchmark_comparison.csv.
 - **Implications:** no benchmark, diagnostic or comparison may be quoted from notebook code that
   indexes the panel at the origin month. The lag register in notebook 04
   (Data/Processed/publication_lags.csv) is the reference, and notebook 06 section 4 quantifies the
   size of the error the earlier approach would have introduced.
+
+## D-021 - The project title is "Ghana Inflation Analysis and Forecasting"
+
+- **Date:** 2026-12-09
+- **Decision:** the title is shortened. The extended title containing "Using Business Intelligence and
+  Machine Learning" is retired from every artefact: `README.md`, `AGENTS.md`, all documents in
+  `Documentation/`, the notebooks, the build scripts and the citation.
+- **Reason:** owner decision of 2026-12-09. The machine-learning evaluation is a component of the
+  analysis, not a promise in the title, and the evidence shows it does not improve on persistence.
+  The business intelligence layer is a deliverable in its own right. Keeping a title that advertises
+  ML performance would misrepresent the work.
+- **Implications:** one title everywhere, including the citation in `README.md`. The change is
+  mechanical and was applied by `Research/scripts/retitle_project.py`, which reports zero remaining
+  occurrences. No result, table or file name changed.
+
+## D-022 - The remaining stages are authorised; academic approval is not a prerequisite
+
+- **Date:** 2026-12-09
+- **Decision:** the project owner authorised continuation through completion of the analysis, the
+  business intelligence preparation, the dashboard specification and the academic report. Academic
+  topic approval is an institutional process that runs in parallel and does not gate development.
+- **Reason:** the data and modelling stages were already complete, and treating institutional
+  approval as a prerequisite would have left the project permanently unfinished.
+- **Implications:** `AGENTS.md` sections 2, 3, 11 and 12 were rewritten to match. No further approval
+  is requested for planned stages; significant new choices are recorded here instead.
+
+## D-023 - The BI layer is delivered as a documented model plus a build specification
+
+- **Date:** 2026-12-09
+- **Decision:** business intelligence outputs are produced as star-schema CSV exports in `Data/BI/`
+  together with a documented Power BI data model (tables, keys, relationships, DAX measures,
+  page-by-page visual specification and build steps). **Power BI Desktop is not installed on this
+  machine**, so no `.pbix` file is created and none is claimed.
+- **Reason:** the installation paths were checked on 2026-12-09 and none exists. The exports and the
+  model documentation are precisely what a `.pbix` would consume, so the work is complete,
+  reproducible and inspectable; a fabricated or unopenable binary would be worse than an honest
+  specification.
+- **Implications:** `Documentation/PowerBI_Implementation_Guide.md` is the authoritative build
+  instruction. If Power BI Desktop becomes available, the report can be built from it and verified
+  against the row counts recorded there.
+
+## D-024 - Descriptive analysis and robustness checks, scoped in advance
+
+- **Date:** 2026-12-09
+- **Decision:** add (i) descriptive statistics, stationarity and persistence diagnostics; (ii) a
+  comovement analysis of inflation with the exchange rate and the policy rate, with explicit
+  non-causality wording; (iii) four robustness checks - later evaluation start (2015M01), directional
+  accuracy, error stability by year, and a scale-free error metric. The primary design (D-019) and
+  the headline scoreboard are unchanged, and robustness results are never used to select the
+  headline numbers.
+- **Reason:** the research questions need descriptive evidence, not only a scoreboard, and the
+  later-start check was already listed in `TODO.md`. Re-estimating only the linear models keeps the
+  runtime bounded without altering the evaluation design.
+- **Implications:** notebook 07 writes `Data/Processed/robustness_*.csv` and new figures; the
+  modelling report gains a robustness section; the headline claim remains "no detectable skill over
+  persistence".
+
+## D-025 - The derived non-food series stays excluded and the T-bill/M2 gap stays open
+
+- **Date:** 2026-12-09
+- **Decision:** the derived non-food reconstruction is not used as an observation and not used as a
+  feature, and the 14-month T-bill/M2 gap is not filled.
+- **Reason:** neither is required by any deliverable, and manufacturing coverage would breach the
+  data-integrity rules in `AGENTS.md` section 3.
+- **Implications:** the BI layer displays non-food inflation with an explicit status flag and breaks
+  the line at the gap rather than interpolating across it.

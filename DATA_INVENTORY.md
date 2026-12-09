@@ -1,7 +1,7 @@
 # DATA INVENTORY
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
-**Last updated:** 2026-12-08
+**Project:** Ghana Inflation Analysis and Forecasting
+**Last updated:** 2026-12-09
 **Machine-readable version:** `Documentation/Dataset_Inventory.xlsx` (sheets: Datasets, Variables,
 Validation, Coverage, Complete cases, Sources)
 
@@ -308,7 +308,7 @@ and p-value, for every model and horizon.
 
 ### PRC-13 - `scoreboard_by_regime.csv` (ROBUSTNESS)
 
-MAE relative to persistence for six models, split into 2010-2019, 2020-2021 pandemic, 2022-2023
+MAE relative to persistence for five models, split into 2010-2019, 2020-2021 pandemic, 2022-2023
 crisis and 2024-2026 disinflation, by horizon.
 
 ### PRC-14 - `lookahead_benchmark_comparison.csv` (METHODOLOGICAL FINDING)
@@ -316,9 +316,67 @@ crisis and 2024-2026 disinflation, by horizon.
 4 rows: the persistence MAE computed with `y(t-1)` (correct) and with `y(t)` (look-ahead), and the
 percentage by which the look-ahead version understates the error. Basis of `DECISIONS.md` D-020.
 
+### Completion-stage datasets (notebooks 07-08)
+
+These are derived from the verified panel and forecast log. None introduces a new observation or
+fills a gap; they are descriptive statistics, robustness tables and BI exports of existing evidence.
+
+| File (in `Data/Processed/`) | Rows / shape | Content | Notebook |
+|---|---|---|---|
+| `descriptive_statistics.csv` | 8 series | n, mean, SD, min, quartiles, median, max, skew, kurtosis per panel series | 07 |
+| `inflation_by_period.csv` | 5 periods | Mean headline and food inflation per regime | 07 |
+| `stationarity_tests.csv` | 7 series | ADF and KPSS statistic, p-value and conclusion | 07 |
+| `persistence_ar1.csv` | 1 | AR(1) coefficient, Newey-West SE, t-stat, half-life, n | 07 |
+| `acf_inflation.csv` | lags 0-36 | Autocorrelation of headline inflation, with the 95% band | 07 |
+| `comovement_correlations.csv` | indicator x transform | Correlation in levels and in 12-month changes | 07 |
+| `cross_correlation_fx.csv` | lags -12..+12 | Headline inflation vs FX depreciation, peak at FX lead +3 (r = 0.798) | 07 |
+| `error_distribution.csv` | 15 (model x horizon) | MAE, RMSE, bias, p05/p25/median/p75/p95, share within 1/2/3 pp | 07 |
+| `robustness_later_start.csv` | 4 horizons x models | MAE, relative MAE and DM p-value on the 2015M01+ window | 07 |
+| `robustness_directional_accuracy.csv` | models x horizons | Hit rate against `y(t-1)`, ties and decided counts | 07 |
+| `robustness_error_by_year.csv` | long format | Year-by-year error relative to persistence | 07 |
+| `robustness_yearly_summary.csv` | models x horizons | Number of years won / lost | 07 |
+| `robustness_scale_free.csv` | models x horizons | MASE against the in-sample naive scale | 07 |
+| `verification_results.csv` | 71 checks | Release-gate results written by `verify_outputs.py` | - |
+
+All values are computed from the same panel and forecast log used by notebooks 01-06. The four
+robustness checks (later start, directional accuracy, error stability, scale-free error) were
+pre-declared in `DECISIONS.md` D-024 and are not used to select the headline result.
+
 ---
 
-## C. Figures (`Documentation/figures/`)
+## D. Business-intelligence exports (`Data/BI/`)
+
+A documented star schema built by notebook 08 from the verified processed files. It contains no new
+data: every fact table is a reshape or aggregation of the panel, the forecast log or the robustness
+tables. **No `.pbix` exists** (`DECISIONS.md` D-023); see `Documentation/PowerBI_Implementation_Guide.md`.
+
+| Table | Grain | Rows |
+|---|---|---|
+| `dim_date.csv` | one month, 1998M01-2026M12 | 348 |
+| `dim_regime.csv` | one descriptive regime | 5 |
+| `dim_model.csv` | one model | 10 |
+| `dim_horizon.csv` | one horizon (with claim level) | 4 |
+| `dim_indicator.csv` | one panel series | 18 |
+| `dim_quality.csv` | one quality status | 4 |
+| `fact_inflation_monthly.csv` | month | 346 |
+| `fact_indicators_monthly.csv` | month x indicator | 3,042 |
+| `fact_coverage_monthly.csv` | month x indicator | 6,228 |
+| `fact_forecast_results.csv` | one forecast | 7,290 |
+| `fact_scoreboard.csv` | horizon x model | 37 |
+| `fact_regime_scoreboard.csv` | regime x horizon x model | 76 |
+| `fact_lookahead.csv` | horizon | 4 |
+| `fact_error_distribution.csv` | horizon x model | 15 |
+| `fact_robustness.csv` | check x horizon x model x year x metric | 1,052 |
+| `fact_diagnostics.csv` | diagnostic x series x lag | 41 |
+| `fact_correlations.csv` | pair or lag | 55 |
+
+Supporting files: `data_dictionary.csv` (124 column entries), `manifest.csv` (17 tables with grains
+and row counts), `relationships.csv` (20 relationships) and `_validation.csv` (71 checks, all PASS).
+The non-food 57-month gap is preserved as 57 nulls inside coverage; it is never bridged.
+
+---
+
+## E. Figures (`Documentation/figures/`)
 
 | File | Content |
 |---|---|
@@ -328,10 +386,15 @@ percentage by which the look-ahead version understates the error. Basis of `DECI
 | `fig_skill_by_horizon.png` | Forecast error relative to persistence, by horizon and model (notebook 06) |
 | `fig_forecast_vs_actual.png` | Actual vs persistence vs ridge, 1- and 3-month-ahead, 2018 onwards |
 | `fig_error_by_regime.png` | Error relative to persistence by inflation regime, at 1 and 3 months |
+| `fig_inflation_history.png` | Headline, food and non-food inflation with regime shading, 1999M01-2026M10 (notebook 07) |
+| `fig_acf_inflation.png` | Autocorrelation of headline inflation up to lag 36 (notebook 07) |
+| `fig_comovement.png` | Inflation vs FX depreciation, policy rate and PPI (notebook 07) |
+| `fig_error_distribution.png` | Forecast error distributions by model at h=1 and h=6 (notebook 07) |
+| `fig_error_by_year.png` | Error relative to persistence by target year (notebook 07) |
 
 ---
 
-## D. Summary of what can and cannot be used
+## F. Summary of what can and cannot be used
 
 | Variable | Usable months | Gap | Use |
 |---|---|---|---|

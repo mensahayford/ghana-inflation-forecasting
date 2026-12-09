@@ -4,7 +4,7 @@
 
 Project title:
 
-**Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning**
+**Ghana Inflation Analysis and Forecasting**
 
 The project aims to analyse historical inflation in Ghana, examine its relationships with selected economic indicators, and develop forecasting models for future inflation rates.
 
@@ -18,29 +18,50 @@ The intended forecasting horizons are:
 
 ## 2. Current project stage
 
-CURRENT STAGE: DATASET RESEARCH, ACQUISITION AND FEASIBILITY ASSESSMENT.
+CURRENT STAGE: **PROJECT COMPLETE** (2026-12-09). All authorised work is finished and verified:
 
-The immediate and most important objective is to identify, obtain, verify and organise the actual datasets required to support the proposed research topic.
+1. Dataset research, acquisition, validation and feasibility assessment.
+2. Modelling: point-in-time feature construction, rolling-origin evaluation of benchmarks and
+   candidate models, regime diagnostics and a modelling report.
+3. Descriptive analysis and four pre-declared robustness checks.
+4. Business-intelligence layer: validated star-schema exports (`Data/BI/`), a documented data model
+   and a Power BI implementation specification.
+5. The academic report and the continuity documentation.
 
-The project has NOT yet been approved.
+The project owner authorised the modelling stage on 2026-12-08 and authorised continuation,
+including the business intelligence layer and the final documentation, on 2026-12-09
+(`DECISIONS.md` D-015, D-022). **Academic topic approval is an institutional process that runs
+in parallel; it is not a development prerequisite and must not be treated as one.**
 
-Do not assume that model development has been authorised.
+The only deliverable that could not be produced is the `.pbix` file, because Power BI Desktop is not
+installed on the build machine; the dashboard is delivered as validated data plus a build
+specification (`DECISIONS.md` D-023). No file in this repository claims that a `.pbix` exists.
 
-## 3. Strict scope restrictions
+## 3. Current scope
 
-Until the user explicitly authorises the next stage:
+Authorised and completed:
 
-- Do not train machine-learning models.
-- Do not build forecasting models.
-- Do not develop dashboards or applications.
-- Do not start a full statistical analysis.
+- Statistical analysis of the existing monthly panel.
+- Benchmark and model evaluation with a rolling origin and a real-time information set.
+- Business intelligence preparation: dashboard-ready export tables, a documented data model and
+  documented measures.
+- Power BI dashboard specification, and implementation where Power BI Desktop is available.
+- The academic report and the project documentation.
+
+Prohibited in every stage:
+
 - Do not create artificial or synthetic datasets to fill missing information.
-- Do not fabricate economic observations.
-- Do not invent source URLs, data coverage or download results.
+- Do not fabricate economic observations, source URLs, data coverage or download results.
+- Do not impute, interpolate, back-fill or repeat values to make a merge or a model work.
+- Do not introduce future information into historical forecasting features.
+- Do not present a derived series as an official observation.
 - Do not expand the research into general economic forecasting.
-- Do not change the approved research direction without discussing it with the user.
+- Do not tune hyperparameters or select features on the evaluation window.
+- Do not claim that a dashboard or a `.pbix` file exists unless it was actually created and opened.
 
-Your current responsibility is dataset acquisition and evidence-based feasibility assessment.
+If a genuine analytical choice cannot be resolved from the evidence, explain the alternatives,
+recommend the most defensible one, and proceed. Do not ask for approval for ordinary implementation
+decisions.
 
 ## 4. Main research target
 
@@ -157,13 +178,15 @@ Identify limitations clearly.
 
 ## 11. User approval and workflow
 
-Work incrementally.
+Work incrementally and verify before moving on.
 
-Before making significant changes to the project structure, explain what you intend to do.
+Before making significant structural changes to the project, explain what you intend to do.
 
 Do not change the research topic or its objectives independently.
 
-Do not begin a new project stage without explicit user approval.
+The owner has authorised the remaining stages (`DECISIONS.md` D-015, D-020, D-022). Continue
+through them without waiting for approval, and record any significant new decision in
+`DECISIONS.md` rather than asking permission for it.
 
 At the end of every research session, provide:
 1. Work completed.
@@ -173,17 +196,21 @@ At the end of every research session, provide:
 5. Decisions requiring user input.
 6. Recommended next action.
 
-## 12. Definition of success for the current stage
+## 12. Definition of completion for the project
 
-The current stage is successful only when the user has:
+The project is complete when:
 
-- A verified primary Ghana inflation dataset.
-- A collection of relevant supporting economic datasets.
-- A documented source for every dataset.
-- A dataset inventory.
-- A data quality and coverage report.
-- Evidence that the datasets can be aligned appropriately.
-- An honest assessment of whether one-, three-, six- and twelve-month forecasts are feasible.
-- A research feasibility report suitable for academic topic presentation.
+- Every dataset and analytical output has been verified against its source.
+- The analysis is complete, reproducible and executable end to end.
+- The conclusions are supported by the actual results, including the negative result about
+  machine-learning accuracy.
+- Power BI-ready datasets, a documented data model and documented measures exist, and the dashboard
+  has either been built and verified or its implementation limitations are documented explicitly.
+- The academic report is complete and consistent with the work actually performed.
+- All continuity documents are accurate, current and non-contradictory.
+- No obsolete approval restriction remains in force.
+- The repository has been checked for accidental data loss, broken paths, notebook errors and
+  inconsistent numbers.
 
-**Remember: Dataset evidence comes first. Model development comes later, only after explicit approval.**
+**Remember: dataset evidence comes first, results are reported as they are, and no stage waits for
+academic approval that the owner has already superseded.**

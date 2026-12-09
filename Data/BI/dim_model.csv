@@ -1,0 +1,11 @@
+﻿model_key,model,family,uses_ml,description
+1,persistence,Benchmark,0,Real-time random walk: the newest published rate y(t-1). The benchmark that must be beaten.
+2,mean_expanding,Benchmark,0,Expanding mean of published inflation rates.
+3,base_freeze,Benchmark,0,Published price base with prices frozen after the origin.
+4,base_drift,Benchmark,0,Base effect plus the average monthly CPI drift over the last 12 published months.
+5,drift_only,Benchmark,0,Last published year of CPI drift extrapolated; algebraically a restatement of persistence.
+6,ridge,Linear,0,L2-regularised linear regression (alpha = 10) on 15 point-in-time features.
+7,elasticnet,Linear,0,"Elastic net (alpha = 0.5, l1_ratio = 0.5) on the same features."
+8,hist_gb,Tree ensemble,1,"Gradient boosting, depth 2, 200 iterations, learning rate 0.05."
+9,random_forest,Tree ensemble,1,"Random forest, 200 trees, depth 3, minimum leaf 10."
+10,arima,Time series,0,"ARIMA(1,1,0) on log CPI, forecast h+1 steps, converted to y/y with the published base."

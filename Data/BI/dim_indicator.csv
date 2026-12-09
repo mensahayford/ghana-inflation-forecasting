@@ -1,0 +1,19 @@
+﻿indicator_key,indicator,panel_column,units,definition,source,quality_key,coverage_start,coverage_end,n_obs,n_missing_inside_span,notes
+1,"CPI, all items",cpi_all_index,"index, 2021=100 (chain-linked)","All products CPI, Ghana",GSS StatsBank; BoG republication for 2026M02+,1,1998-01,2026-10,346,0,"Chain-linked index, 2021 = 100."
+2,"CPI, food",cpi_food_index,"index, 2021=100 (chain-linked)",Food CPI,GSS StatsBank; BoG republication for 2026M02+,1,1998-01,2026-10,346,0,"Chain-linked index, 2021 = 100."
+3,"CPI, non-food",cpi_nonfood_index,"index, 2021=100 (chain-linked)",Non-food CPI,GSS to 2020M12; missing 2021M01-2025M09 (GSS block unusable: index duplicated from food); BoG republication 2025M10+,2,1998-01,2026-10,289,57,Index is unusable 2021M01-2025M09: GSS block duplicated food. Gap left missing.
+4,Headline inflation (y/y),headline_inflation_yoy,"percent, year-on-year",Headline inflation,PRIMARY TARGET. GSS; BoG republication 2026M02+,1,1999-01,2026-10,334,0,Primary prediction target.
+5,Headline inflation (m/m),headline_inflation_mom,"percent, month-on-month",Headline inflation,GSS; BoG republication 2026M02+,1,1998-02,2026-10,345,0,Monthly rate.
+6,Food inflation (y/y),food_inflation_yoy,"percent, year-on-year",Food inflation,GSS; BoG republication 2026M02+,1,1999-01,2026-10,334,0,Supporting analytical variable.
+7,Non-food inflation (y/y),nonfood_inflation_yoy,"percent, year-on-year",Non-food inflation,Valid 1999M01-2020M12 and 2025M10+; missing 2021M01-2025M09,2,1999-01,2026-10,277,57,Valid 1999M01-2020M12 and 2025M10 onward; 57-month gap left missing.
+8,"PPI, all industries",ppi_all_index,index (linked series),"PPI, all industries",GSS StatsBank,1,2006-09,2026-10,242,0,Linked index series.
+9,PPI inflation (y/y),ppi_inflation_yoy,"percent, year-on-year",PPI inflation,GSS StatsBank,1,2007-09,2026-10,230,0,Producer-price inflation.
+10,PPI inflation (m/m),ppi_inflation_mom,"percent, month-on-month",PPI inflation,GSS StatsBank,1,2006-10,2026-10,241,0,Producer-price monthly rate.
+11,"Exchange rate, GHS/USD (average)",fx_usdghs_avg,"Ghana cedis per US dollar, monthly average",Interbank GHS/USD,GSS to 2024M08; BoG portal average 2024M09+,1,1998-01,2026-10,346,0,"Monthly average, cedis per US dollar."
+12,"Exchange rate, GHS/USD (end of period)",fx_usdghs_eop,"Ghana cedis per US dollar, end of period",Interbank GHS/USD,BoG portal (2019M01+),2,2019-01,2026-10,94,0,BoG portal series begins 2019M01.
+13,Monetary policy rate,policy_rate,percent per annum,Monetary policy rate,"BoG MPC decisions, month-end convention, 2002M11+; missing before 2002M11",2,2002-11,2026-10,288,0,BoG MPC decisions from 2002M11; month-end convention.
+14,"Policy rate, GSS legacy column",policy_rate_gss_legacy,percent per annum,GSS policy-rate column,Reference only: pre-2003 values are the earlier rediscount/prime-rate regime; not used in modelling,4,1998-01,2024-07,319,0,"Pre-2003 rediscount/prime regime; reference only, not used."
+15,91-day Treasury bill rate,tbill_91d,percent per annum,91-day Treasury bill rate,GSS to 2024M07; BoG Summary 2025M10+; gap 2024M08-2025M09,2,1998-01,2026-10,332,14,Gap 2024M08-2025M09; left missing.
+16,"Broad money (M2), level",m2_level_ghc,Ghana cedis,Broad money (M2),GSS to 2024M07; BoG Summary 2025M10+; gap 2024M08-2025M09,2,1999-01,2026-10,320,14,Gap 2024M08-2025M09; left missing.
+17,M2 growth (y/y),m2_growth_yoy,"percent, year-on-year",M2 growth,Derived from m2_level_ghc (12-month difference),3,2000-01,2026-10,296,26,Derived from the M2 level; inherits its gap.
+18,Exchange-rate depreciation (y/y),fx_depreciation_yoy,"percent, year-on-year",Exchange-rate depreciation,Derived from fx_usdghs_avg,3,1999-01,2026-10,334,0,Derived from the monthly average.

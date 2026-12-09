@@ -1,6 +1,6 @@
 # Modelling Report
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Report date:** 2026-12-08
 **Stage:** modelling, authorised 2026-12-08 (`DECISIONS.md` D-015)
 **Status:** complete for horizons 1, 3, 6 and 12 months. No forecast has been deployed and no
@@ -130,7 +130,7 @@ the scoreboard are attributable to the model, not to the data.
 |---|---|---|
 | `ridge` | standardised linear regression, `alpha = 10` | regularised linear baseline over all features |
 | `elasticnet` | `alpha = 0.5`, `l1_ratio = 0.5` | handles the collinearity of lagged inflation |
-| `hist_gb` | gradient boosting, depth 2, 200 iterations, lr 0.05, min leaf 20, L2 1.0 | the machine-learning leg of the title |
+| `hist_gb` | gradient boosting, depth 2, 200 iterations, lr 0.05, min leaf 20, L2 1.0 | flexible non-linear learner; tests whether added capacity helps |
 | `random_forest` | 200 trees, depth 3, min leaf 10 | non-parametric alternative |
 | `arima` | ARIMA(1,1,0) on log CPI, forecast `h+1` steps, converted to y/y with the published base | classical time-series route, no features |
 
@@ -343,7 +343,127 @@ That is a weaker claim than a thesis title suggests, and it is the one the evide
 
 ---
 
-## 10. The look-ahead correction
+## 10. Descriptive evidence and robustness
+
+Notebook 07 supplies the evidence the scoreboard does not: what the series looks like, whether it is
+stationary, how persistent it is, how its errors are distributed, and whether the headline result
+survives four checks that were specified in advance (`DECISIONS.md` D-024). None of the checks feeds
+back into the scoreboard; the 37 entries in section 7 are the same 37 entries.
+
+### 10.1 The series in one table
+
+| Series | n | Coverage | Mean | SD | Min | Median | Max |
+|---|---|---|---|---|---|---|---|
+| Headline inflation | 334 | 1999M01-2026M10 | 16.96 | 12.00 | 0.40 | 13.20 | 63.00 |
+| Food inflation | 334 | 1999M01-2026M10 | 15.27 | 15.61 | -11.10 | 9.10 | 76.80 |
+| Non-food inflation | 277 | 1999M01-2020M12, 2025M10- | 17.23 | 9.60 | 3.80 | 14.80 | 57.90 |
+| PPI inflation | 230 | 2007M09-2026M10 | 17.17 | 13.00 | 1.30 | 13.75 | 80.50 |
+| FX depreciation | 334 | 1999M01-2026M10 | 17.33 | 25.84 | -31.04 | 9.72 | 150.00 |
+| Policy rate | 288 | 2002M11-2026M10 | 18.78 | 5.22 | 12.50 | 17.00 | 30.00 |
+| 91-day T-bill | 332 | 1998M01-2026M10 | 20.78 | 9.45 | 4.62 | 19.60 | 47.00 |
+| M2 growth | 296 | 2000M01-2026M10 | 29.42 | 9.23 | 9.50 | 28.31 | 50.34 |
+
+Headline inflation averages 16.96% over the full sample, but the distribution is not one regime:
+19.97% in 1999-2009, 11.98% in 2010-2019, 9.91% in 2020-2021, 35.88% in 2022-2023 and 14.51% in
+2024-2026. The mean is therefore a poor description of a typical month, and the regime splits in
+section 9 are the right way to read the series.
+
+### 10.2 Stationarity and persistence
+
+| Series | ADF p | ADF conclusion | KPSS p | KPSS conclusion |
+|---|---|---|---|---|
+| Headline inflation | 0.057 | cannot reject unit root | 0.100 | cannot reject stationarity |
+| Food inflation | 0.104 | cannot reject unit root | 0.100 | cannot reject stationarity |
+| PPI inflation | 0.251 | cannot reject unit root | 0.100 | cannot reject stationarity |
+| log CPI | 0.643 | cannot reject unit root | 0.010 | reject stationarity |
+| Monthly log CPI change | 0.000 | reject unit root | 0.100 | cannot reject stationarity |
+| Monthly log FX change | 0.000 | reject unit root | 0.100 | cannot reject stationarity |
+| Policy rate | 0.016 | reject unit root | 0.073 | cannot reject stationarity |
+
+The inflation rate is genuinely ambiguous: neither test rejects its own null. The price level and the
+exchange rate are not: both are unit-root processes in levels and stationary in monthly changes. That
+is the technical justification for modelling the year-on-year rate and benchmarking against a random
+walk.
+
+Headline inflation is extremely persistent. The AR(1) coefficient is 0.9834 (Newey-West s.e. 0.0253),
+implying a shock half-life of about 41.5 months, and the autocorrelation is still 0.11 at lag 12. With
+this degree of persistence, the newest published rate carries most of the usable information, which
+is exactly the pattern the scoreboard shows.
+
+### 10.3 Comovement with the exchange rate and the policy rate
+
+Pairwise correlations, full sample, pairwise-complete:
+
+| Indicator | Levels | 12-month changes |
+|---|---|---|
+| FX depreciation (y/y) | 0.718 | 0.677 |
+| Policy rate | 0.708 | 0.689 |
+| 91-day T-bill | 0.728 | 0.736 |
+| PPI inflation (y/y) | 0.658 | 0.546 |
+| M2 growth (y/y) | 0.233 | 0.043 |
+
+The exchange-rate relationship is strong in both levels and changes, so it is not merely a shared
+trend. M2 growth has essentially no linear association with inflation, which is why it is not a
+feature in the main model. Cross-correlations of headline inflation with FX depreciation peak when
+depreciation leads by three months (r = 0.798) and fall to 0.248 when inflation leads by six months.
+
+These are descriptive associations only. A central bank that raises rates in response to inflation
+produces a positive policy-rate correlation without the rate being an exogenous predictor, and
+pass-through, anticipation and common shocks cannot be separated in this design. No causal claim is
+made in this report.
+
+### 10.4 Error distribution
+
+| Horizon | Model | MAE | 5th pct | 95th pct | Within ±1 pp | Within ±2 pp |
+|---|---|---|---|---|---|---|
+| 1 | ridge | 1.529 | -3.117 | 4.039 | 56.2% | 79.1% |
+| 3 | base_drift | 2.776 | -7.135 | 5.729 | 26.1% | 50.3% |
+| 6 | base_drift | 4.079 | -12.333 | 11.246 | 24.0% | 40.3% |
+| 12 | drift_only | 7.015 | -19.656 | 22.100 | 16.3% | 27.9% |
+
+Bias is small at every horizon (under 0.5 pp on average), so the errors are close to symmetric but
+very wide. A one-month projection has a central 90% band of roughly 7 percentage points; at six
+months it is roughly 24 and at twelve roughly 42. The twelve-month result is a scenario, not a
+forecast.
+
+### 10.5 The four robustness checks
+
+**Later evaluation start (2015M01).** Because the design is rolling-origin with a fixed expanding
+window, a forecast at origin *t* does not depend on the evaluation start; this check is an exact
+subset of the stored log. It qualifies the benchmark result:
+
+| Horizon | base_drift rel. MAE | DM p | ridge rel. MAE | DM p | elasticnet rel. MAE | DM p |
+|---|---|---|---|---|---|---|
+| 1 | 0.830 | 0.020 | 0.941 | 0.317 | 1.052 | 0.367 |
+| 3 | 0.826 | 0.054 | 0.918 | 0.283 | 0.956 | 0.531 |
+| 6 | 0.859 | 0.079 | 1.061 | 0.480 | 0.980 | 0.786 |
+| 12 | - | - | 1.193 | 0.053 | 0.981 | 0.824 |
+
+Over the full window the same benchmark is 1.001 at h=1 and 0.970 at h=3. The post-2015 improvement
+is real in the statistical sense at h=1, but it belongs to a drift term (a restatement of persistence
+plus a trend), not to a machine-learning model, and it is concentrated in the 2022-2023 crisis and
+the disinflation that followed. It is evidence of regime dependence, which section 9 already reports,
+not of general skill.
+
+**Directional accuracy.** Against the direction of change from `y(t-1)`: `base_drift` 0.658 at h=1,
+0.650 at h=3, 0.642 at h=6; ridge 0.627, 0.599, 0.528; elasticnet 0.606, 0.645, 0.565; gradient
+boosting 0.492, 0.513, 0.472; random forest 0.492, 0.421, 0.404. Persistence is undefined because it
+never forecasts a change. The models with a trend term can call direction more often than not while
+still missing the magnitude often enough to lose on MAE.
+
+**Error stability by year.** Ridge beats persistence in 8 of 17 years at h=1 and 10 of 17 at h=3;
+`base_drift` in 7 and 8; gradient boosting in 1 and 6; the random forest in 3 and 1. Wins cluster in
+2017-2019 and 2021-2026; losses in 2011-2016 and 2020. Trending periods reward the drift term,
+turning points punish it, and the pooled average reports parity.
+
+**Scale-free error.** MASE against the in-sample naive scale (mean absolute monthly change of 1.9718
+pp through 2009M12): persistence 0.817 at h=1, ridge 0.776, elasticnet 0.890, gradient boosting
+1.238, random forest 1.352. At h=6 persistence is 2.199, ridge 2.453 and the random forest 3.494. The
+ranking is unchanged, so the conclusion is not an artefact of measuring in percentage points.
+
+---
+
+## 11. The look-ahead correction
 
 During planning, an exploratory calculation reported a persistence MAE of about 1.3 percentage
 points at one month. That number was wrong. It used `y(t)`, the inflation rate for the origin month
@@ -366,20 +486,22 @@ inflation backtest would come from using a figure that did not exist when the fo
 
 ---
 
-## 11. What can and cannot be claimed
+## 12. What can and cannot be claimed
 
 ### Claimable
 
-1. **A 1-3 month projection** with a stated error band: about ±1.6 pp at one month and ±2.9 pp at
-   three months, delivered by persistence. Any model presented must carry these numbers alongside
-   its own.
+1. **A 1-3 month projection** with a stated error band: an MAE of about 1.6 pp at one month and
+   2.9 pp at three months, delivered by persistence. Any model presented must carry these numbers
+   alongside its own.
 2. **A regime-dependent result** (section 9): the same models lose to persistence by up to 75% in
    calm periods and beat it by 20-35% during the 2022-2026 cycle. The pooled gain is 5% and is not
-   significant. Report it as conditional, not as a system.
+   significant. The pre-declared later-start check (section 10.5) shows `base_drift` 17% better than
+   persistence at h=1 in 2015-2026 (DM p = 0.02), which is the same phenomenon in a subsample, not
+   independent confirmation of general skill. Report it as conditional, not as a system.
 3. **A negative result about model complexity.** On 334 monthly observations of a series with three
    regime breaks, gradient boosting and random forests are 18-66% worse than a random walk. This is
-   a reproducible, defensible finding and it is directly relevant to the "machine learning" half of
-   the project title.
+   a reproducible, defensible finding and it is directly relevant to any project that proposes
+   machine learning for a short Ghanaian macro series.
 4. **A methodological contribution** about real-time information sets in Ghanaian macro data, with a
    quantified size for the error that ignoring them introduces.
 
@@ -392,7 +514,7 @@ inflation backtest would come from using a figure that did not exist when the fo
 
 ---
 
-## 12. Limitations
+## 13. Limitations
 
 | Limitation | Consequence |
 |---|---|
@@ -409,23 +531,29 @@ rather than modelling problems.
 
 ---
 
-## 13. Reproducing this report
+## 14. Reproducing this report
 
 ```
-Notebooks/04_target_and_features.ipynb     -> feature_matrix.csv, embargo_audit.csv, publication_lags.csv
-Notebooks/05_benchmarks_and_models.ipynb   -> forecast_log.csv, forecast_scoreboard.csv
-Notebooks/06_results_and_diagnostics.ipynb -> scoreboard_by_regime.csv, lookahead_benchmark_comparison.csv, figures
+Notebooks/04_target_and_features.ipynb        -> feature_matrix.csv, embargo_audit.csv, publication_lags.csv
+Notebooks/05_benchmarks_and_models.ipynb      -> forecast_log.csv, forecast_scoreboard.csv
+Notebooks/06_results_and_diagnostics.ipynb    -> scoreboard_by_regime.csv, lookahead_benchmark_comparison.csv, figures
+Notebooks/07_descriptive_and_robustness.ipynb -> descriptive statistics, stationarity, robustness tables
+Research/scripts/verify_outputs.py            -> verification_results.csv (71 independent checks)
 ```
 
-Run in order. Notebooks 05 and 06 are deterministic: every random seed is fixed and no sampling is
-involved, so the tables above reproduce exactly.
+Run in order. Notebooks 05-07 are deterministic: every random seed is fixed and no sampling is
+involved, so the tables above reproduce exactly. `verify_outputs.py` recomputes the scoreboard,
+regime ratios, look-ahead table and feature matrix from the panel with separate code and fails the
+build if any of them disagree.
 
 Environment: Anaconda base, Python 3.12, pandas 2.2.2, scikit-learn, statsmodels, matplotlib, scipy.
 No package was installed for this stage (`DECISIONS.md` D-013).
 
 ---
 
-## 14. What this report does not contain
+## 15. What this report does not contain
 
-No dashboard, no application, no deployment, no automated forecast service. The business-intelligence
-layer is a separate stage and requires separate approval (`AGENTS.md` section 3).
+No deployment and no automated forecast service. The business-intelligence layer is documented
+separately in `Documentation/PowerBI_Implementation_Guide.md`; Power BI Desktop is not installed on
+the build machine, so the deliverable is a validated star-schema export plus a full build
+specification (`DECISIONS.md` D-023), not a `.pbix` file.

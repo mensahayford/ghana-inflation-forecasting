@@ -1,0 +1,5 @@
+﻿horizon_key,horizon_months,label,claim_level,description
+1,1,1 month,Primary,Primary horizon: credible projection with a stated error band.
+3,3,3 months,Primary,Primary horizon: skill over persistence is not detectable.
+6,6,6 months,Secondary,Secondary horizon: persistence only; error is wide.
+12,12,12 months,Descriptive,Descriptive only: every model at or worse than persistence.

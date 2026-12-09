@@ -20,7 +20,7 @@ def code(s):
 
 md("""# 04 - Forecasting Targets and Point-in-Time Features
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Stage:** modelling (authorised 2026-12-08, `DECISIONS.md` D-015)
 
 ## Purpose
@@ -294,12 +294,16 @@ code("""def feature_frame(df, h):
     F["policy_chg12"] = pr0 - at(df["policy_rate"], -12)
 
     # --- base effect: only where CPI(s-12) was actually published -----------
-    base_known = (months + h - 12) <= (months - CPI_LAG)
+    # Two conditions: the base month is old enough to have been published by the
+    # origin, and the base CPI level is actually present in the sample. The second
+    # binds only for 1998 origins, whose 12-month base predates the panel.
+    base_published = (months + h - 12) <= (months - CPI_LAG)
+    base = at(df["cpi_all_index"], h - 12)
+    base_known = base_published & np.isfinite(base)
     F["base_known"] = base_known
     F["base_term"] = np.nan
     F["base_yoy"] = np.nan
     if base_known.any():
-        base = at(df["cpi_all_index"], h - 12)
         idx = np.where(base_known)[0]
         # computed only for the months where the base is public; the rest stay NaN
         F.iloc[idx, F.columns.get_loc("base_term")] = np.log(c1[idx]) - np.log(base[idx])
@@ -376,9 +380,15 @@ feature_matrix = feature_matrix[cols]
 
 # structural assertions
 assert (feature_matrix["target_month"] == feature_matrix["origin"] + feature_matrix["horizon"]).all()
+# the base term exists as soon as its base month falls inside the sample
+first_month = feature_matrix["origin"].min()
 for h in [1, 3, 6]:
-    assert feature_matrix.loc[feature_matrix.horizon == h, "base_known"].all()
+    d = feature_matrix[feature_matrix.horizon == h]
+    in_sample = d["origin"] + h - 12 >= first_month
+    assert d.loc[in_sample, "base_known"].all()
+    assert d.loc[~in_sample, "base_known"].eq(False).all()
 assert not feature_matrix.loc[feature_matrix.horizon == 12, "base_known"].any()
+assert feature_matrix.loc[feature_matrix["base_known"], "base_term"].notna().all()
 
 print("shape:", feature_matrix.shape)
 print("columns:", list(feature_matrix.columns))
@@ -511,9 +521,9 @@ md("""## 10. Summary
 
 **What the evidence shows**
 
-* The base term is available for h = 1, 3 and 6 but **not** for h = 12, because CPI(t) is not yet
-  published. The 12-month task is therefore structurally harder, and notebook 05 must benchmark it
-  accordingly rather than assume that short-horizon accuracy carries over.
+* The base term is available for h = 1, 3 and 6 from 1999 onward, but **not** for h = 12, because
+  CPI(t) is not yet published. The 12-month task is therefore structurally harder, and notebook 05
+  must benchmark it accordingly rather than assume that short-horizon accuracy carries over.
 * Usable rows begin later than the first policy-rate month, because the 12-month change in the
   policy rate needs the rate twelve months earlier as well. The effective sample is therefore
   smaller than the 334 headline observations.

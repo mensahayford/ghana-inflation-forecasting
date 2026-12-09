@@ -1,0 +1,8 @@
+﻿series,n,adf_stat,adf_p,adf_5pct_crit,adf_conclusion,kpss_stat,kpss_p,kpss_5pct_crit,kpss_conclusion
+Headline inflation (y/y),334,-2.808488405063446,0.0570714525273075,-2.87064334231426,cannot reject unit root,0.18839449500500324,0.1,0.463,cannot reject stationarity
+Food inflation (y/y),334,-2.5475465666425343,0.10433001398680469,-2.8706147570800784,cannot reject unit root,0.21509727333169165,0.1,0.463,cannot reject stationarity
+PPI inflation (y/y),230,-2.08501194499142,0.2505839244782422,-2.875078880098608,cannot reject unit root,0.14973365872492947,0.1,0.463,cannot reject stationarity
+log CPI,346,-1.270502568784049,0.6425570904747441,-2.8703117734117742,cannot reject unit root,2.903813611252193,0.01,0.463,reject stationarity
+Monthly log CPI change,345,-5.034525299340033,1.895391972332477e-05,-2.8704195794076743,reject unit root,0.15256511268166448,0.1,0.463,cannot reject stationarity
+Monthly log FX change,345,-4.865907454335221,4.061386181028799e-05,-2.870129281376164,reject unit root,0.14365787627414492,0.1,0.463,cannot reject stationarity
+Policy rate,288,-3.27700027671436,0.01593839189033172,-2.8718443180148836,reject unit root,0.4094711478287711,0.07307278110828833,0.463,cannot reject stationarity

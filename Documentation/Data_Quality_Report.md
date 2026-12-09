@@ -1,6 +1,6 @@
 # Data Quality and Coverage Report
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Stage:** dataset research, acquisition and feasibility assessment (no modelling)
 **Prepared:** 2026-12-01
 **Evidence:** `Notebooks/01_data_inspection.ipynb`, `Notebooks/02_build_monthly_panel.ipynb`,

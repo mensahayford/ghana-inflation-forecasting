@@ -15,7 +15,7 @@ def code(s):
 
 md("""# 03 - Validation, Coverage and Data-Quality Evidence
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Stage:** Dataset research, acquisition and feasibility assessment (no modelling)
 
 ## Purpose

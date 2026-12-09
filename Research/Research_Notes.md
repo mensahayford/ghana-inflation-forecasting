@@ -1,6 +1,6 @@
 # Research Notes
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Purpose:** the investigation narrative - what was tried, what failed, what was learned, and why the
 final data decisions were taken. The formal deliverables are in `Documentation/`; this file records
 the *path* taken to reach them, so that the reasoning can be reconstructed and defended.

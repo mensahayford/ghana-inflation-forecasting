@@ -1,0 +1,18 @@
+﻿table,grain,rows,columns,primary_key,description
+dim_date,"one row per calendar month, 1998M01-2026M12",348,11,date_key,Calendar dimension.
+dim_regime,one row per descriptive inflation regime,5,8,regime_key,Regime labels used by notebooks 06 and 07.
+dim_model,one row per benchmark or candidate model,10,5,model_key,Model metadata and the machine-learning flag.
+dim_horizon,one row per forecast horizon,4,5,horizon_key,Horizon and the claim level the evidence supports.
+dim_indicator,one row per analysis-panel series,18,12,indicator_key,"Indicator catalogue with source, coverage and quality."
+dim_quality,one row per data-quality status,4,3,quality_key,Lookup for indicator quality.
+fact_inflation_monthly,one row per month,346,8,date_key,"CPI and inflation measures, with gaps left missing."
+fact_indicators_monthly,one row per month and indicator,3042,3,date_key + indicator_key,Long-format economic indicators.
+fact_coverage_monthly,one row per month and indicator,6228,3,date_key + indicator_key,Observed/missing flag for the coverage page.
+fact_forecast_results,one row per forecast,7290,11,forecast_key,Every forecast with origin and target keys.
+fact_scoreboard,one row per horizon and model,37,9,horizon_key + model_key,Audited accuracy summary.
+fact_regime_scoreboard,"one row per regime, horizon and model",76,5,regime_key + horizon_key + model_key,Accuracy relative to persistence by regime.
+fact_lookahead,one row per horizon,4,5,horizon_key,Real-time versus look-ahead persistence error.
+fact_error_distribution,one row per horizon and model,15,14,horizon_key + model_key,Error quantiles and interval coverage.
+fact_robustness,"one row per check, horizon, model and metric",1052,7,check + horizon_key + model_key + target_year + metric,"The four pre-declared robustness checks, long format."
+fact_diagnostics,"one row per diagnostic, series and lag",41,9,diagnostic + series + lag,"Stationarity, persistence and autocorrelation evidence."
+fact_correlations,one row per pair or lag,55,6,block + var1 + var2 + lag_months,Descriptive comovement; not causal.

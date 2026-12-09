@@ -19,7 +19,7 @@ def code(s):
 
 md("""# 05 - Benchmarks and Candidate Models
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Stage:** modelling (authorised 2026-12-08, `DECISIONS.md` D-015)
 **Depends on:** notebook 04 (`feature_matrix.csv`, `embargo_audit.csv`)
 
@@ -291,8 +291,9 @@ md("""## 5. Tree ensembles
 Gradient boosting and a random forest, both deliberately small. With this sample size the risk is
 memorisation, so the trees are shallow, the leaves are large and the learning rate is low.
 
-These are the "machine learning" leg of the project. They are included because the title promises
-it, and they will be judged by the same scoreboard as everything else.
+These are the flexible, non-linear learners in the study. They are included because a project on
+inflation forecasting should test whether added model capacity helps, and they are judged by the
+same scoreboard as everything else.
 """)
 
 code("""from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor

@@ -1,0 +1,43 @@
+﻿block,var1,var2,corr,n
+levels,Headline inflation,Food inflation,0.9660699052998697,334
+levels,Headline inflation,FX depreciation (y/y),0.718214382637604,334
+levels,Headline inflation,Policy rate,0.7076073913978735,288
+levels,Headline inflation,91-day bill,0.7284921865050465,320
+levels,Headline inflation,M2 growth (y/y),0.23282955226182095,296
+levels,Headline inflation,PPI inflation (y/y),0.6575460617437244,230
+levels,Food inflation,FX depreciation (y/y),0.6813599956682085,334
+levels,Food inflation,Policy rate,0.6276847516778903,288
+levels,Food inflation,91-day bill,0.6373853082132468,320
+levels,Food inflation,M2 growth (y/y),0.21237228494730007,296
+levels,Food inflation,PPI inflation (y/y),0.5641528907221491,230
+levels,FX depreciation (y/y),Policy rate,0.36388220833282825,288
+levels,FX depreciation (y/y),91-day bill,0.7028314446652146,320
+levels,FX depreciation (y/y),M2 growth (y/y),-0.005946587347657521,296
+levels,FX depreciation (y/y),PPI inflation (y/y),0.7203239871195882,230
+levels,Policy rate,91-day bill,0.7247949989951817,274
+levels,Policy rate,M2 growth (y/y),0.20313780083472202,262
+levels,Policy rate,PPI inflation (y/y),0.19893344728037585,230
+levels,91-day bill,M2 growth (y/y),0.19966262565827259,296
+levels,91-day bill,PPI inflation (y/y),0.4509783853765748,216
+levels,M2 growth (y/y),PPI inflation (y/y),0.22972506409762836,204
+12-month change,Headline inflation,Food inflation,0.9752189942078675,322
+12-month change,Headline inflation,FX depreciation (y/y),0.6773733276897251,322
+12-month change,Headline inflation,Policy rate,0.689116822326923,276
+12-month change,Headline inflation,91-day bill,0.7355850229054326,296
+12-month change,Headline inflation,M2 growth (y/y),0.04319438555602744,283
+12-month change,Headline inflation,PPI inflation (y/y),0.5462135870047087,218
+12-month change,Food inflation,FX depreciation (y/y),0.6899058687636589,322
+12-month change,Food inflation,Policy rate,0.640263093471374,276
+12-month change,Food inflation,91-day bill,0.664058599611569,296
+12-month change,Food inflation,M2 growth (y/y),0.05674407554428774,283
+12-month change,Food inflation,PPI inflation (y/y),0.44626492203678086,218
+12-month change,FX depreciation (y/y),Policy rate,0.34390828899069015,276
+12-month change,FX depreciation (y/y),91-day bill,0.577243125542265,296
+12-month change,FX depreciation (y/y),M2 growth (y/y),-0.06421989551319336,283
+12-month change,FX depreciation (y/y),PPI inflation (y/y),0.6970819139816705,218
+12-month change,Policy rate,91-day bill,0.6889647849324971,250
+12-month change,Policy rate,M2 growth (y/y),0.2008312004383587,249
+12-month change,Policy rate,PPI inflation (y/y),0.1693971527371115,218
+12-month change,91-day bill,M2 growth (y/y),-0.11241321847026847,283
+12-month change,91-day bill,PPI inflation (y/y),0.2827502650167169,192
+12-month change,M2 growth (y/y),PPI inflation (y/y),0.035906902703994804,191

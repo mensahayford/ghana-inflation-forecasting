@@ -1,0 +1,72 @@
+﻿check,verdict,detail
+dim_date key unique,PASS,348 rows
+dim_model key unique,PASS,10 rows
+dim_horizon key unique,PASS,4 rows
+dim_indicator key unique,PASS,18 rows
+dim_regime key unique,PASS,5 rows
+dim_quality key unique,PASS,4 rows
+dim_date row count,PASS,348
+dim_date key format,PASS,
+dim_date continuous,PASS,348 expected
+fact_inflation_monthly.date_key -> dimension,PASS,0 orphan keys
+fact_inflation_monthly.date_key not null,PASS,0 nulls
+fact_indicators_monthly.date_key -> dimension,PASS,0 orphan keys
+fact_indicators_monthly.date_key not null,PASS,0 nulls
+fact_indicators_monthly.indicator_key -> dimension,PASS,0 orphan keys
+fact_indicators_monthly.indicator_key not null,PASS,0 nulls
+fact_coverage_monthly.date_key -> dimension,PASS,0 orphan keys
+fact_coverage_monthly.date_key not null,PASS,0 nulls
+fact_coverage_monthly.indicator_key -> dimension,PASS,0 orphan keys
+fact_coverage_monthly.indicator_key not null,PASS,0 nulls
+fact_forecast_results.origin_date_key -> dimension,PASS,0 orphan keys
+fact_forecast_results.origin_date_key not null,PASS,0 nulls
+fact_forecast_results.target_date_key -> dimension,PASS,0 orphan keys
+fact_forecast_results.target_date_key not null,PASS,0 nulls
+fact_forecast_results.model_key -> dimension,PASS,0 orphan keys
+fact_forecast_results.model_key not null,PASS,0 nulls
+fact_forecast_results.horizon_key -> dimension,PASS,0 orphan keys
+fact_forecast_results.horizon_key not null,PASS,0 nulls
+fact_scoreboard.model_key -> dimension,PASS,0 orphan keys
+fact_scoreboard.model_key not null,PASS,0 nulls
+fact_scoreboard.horizon_key -> dimension,PASS,0 orphan keys
+fact_scoreboard.horizon_key not null,PASS,0 nulls
+fact_regime_scoreboard.regime_key -> dimension,PASS,0 orphan keys
+fact_regime_scoreboard.regime_key not null,PASS,0 nulls
+fact_regime_scoreboard.model_key -> dimension,PASS,0 orphan keys
+fact_regime_scoreboard.model_key not null,PASS,0 nulls
+fact_regime_scoreboard.horizon_key -> dimension,PASS,0 orphan keys
+fact_regime_scoreboard.horizon_key not null,PASS,0 nulls
+fact_error_distribution.model_key -> dimension,PASS,0 orphan keys
+fact_error_distribution.model_key not null,PASS,0 nulls
+fact_error_distribution.horizon_key -> dimension,PASS,0 orphan keys
+fact_error_distribution.horizon_key not null,PASS,0 nulls
+fact_robustness.model_key -> dimension,PASS,0 orphan keys
+fact_robustness.model_key not null,PASS,0 nulls
+fact_robustness.horizon_key -> dimension,PASS,0 orphan keys
+fact_robustness.horizon_key not null,PASS,0 nulls
+fact_lookahead.horizon_key -> dimension,PASS,0 orphan keys
+fact_lookahead.horizon_key not null,PASS,0 nulls
+fact_inflation_monthly rows,PASS,346 vs 346
+non-food missing overall (12 pre-1999 + 57-month gap),PASS,69 missing
+non-food 57-month gap preserved,PASS,57 missing inside coverage
+inflation values identical to panel,PASS,max diff 0.00e+00
+indicator fact row count,PASS,3042 vs 3042
+coverage matches dim_indicator n_obs,PASS,
+forecast rows,PASS,7290
+forecast_key unique,PASS,
+scoreboard rows,PASS,37
+scoreboard n recomputed,PASS,
+scoreboard MAE recomputed,PASS,
+scoreboard RMSE recomputed,PASS,
+persistence relMAE = 1,PASS,
+regime scoreboard cells,PASS,"76 rows, 76 expected"
+regime cell n matches log,PASS,3740 forecast rows behind the regime cells
+lookahead rows,PASS,
+lookahead understatement h=1 recomputed,PASS,45.536% vs 45.536%
+lookahead understatement h=1 is 45.5%,PASS,45.536%
+error distribution rows,PASS,
+robustness metrics,PASS,1052 rows
+diag includes ADF and KPSS,PASS,
+correlation blocks,PASS,3 blocks
+every BI table documented,PASS,"17 tables, 17 documented"
+every column documented,PASS,0 undocumented columns

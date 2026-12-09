@@ -1,0 +1,56 @@
+﻿block,lag_months,var1,var2,corr,n
+levels,,Headline inflation,Food inflation,0.9660699052998696,334
+levels,,Headline inflation,FX depreciation (y/y),0.718214382637604,334
+levels,,Headline inflation,Policy rate,0.7076073913978735,288
+levels,,Headline inflation,91-day bill,0.7284921865050465,320
+levels,,Headline inflation,M2 growth (y/y),0.2328295522618209,296
+levels,,Headline inflation,PPI inflation (y/y),0.6575460617437244,230
+levels,,Food inflation,FX depreciation (y/y),0.6813599956682085,334
+levels,,Food inflation,Policy rate,0.6276847516778903,288
+levels,,Food inflation,91-day bill,0.6373853082132468,320
+levels,,Food inflation,M2 growth (y/y),0.2123722849473,296
+levels,,Food inflation,PPI inflation (y/y),0.5641528907221491,230
+levels,,FX depreciation (y/y),Policy rate,0.3638822083328282,288
+levels,,FX depreciation (y/y),91-day bill,0.7028314446652146,320
+levels,,FX depreciation (y/y),M2 growth (y/y),-0.0059465873476575,296
+levels,,FX depreciation (y/y),PPI inflation (y/y),0.7203239871195882,230
+levels,,Policy rate,91-day bill,0.7247949989951817,274
+levels,,Policy rate,M2 growth (y/y),0.203137800834722,262
+levels,,Policy rate,PPI inflation (y/y),0.1989334472803758,230
+levels,,91-day bill,M2 growth (y/y),0.1996626256582725,296
+levels,,91-day bill,PPI inflation (y/y),0.4509783853765748,216
+levels,,M2 growth (y/y),PPI inflation (y/y),0.2297250640976283,204
+12-month change,,Headline inflation,Food inflation,0.9752189942078676,322
+12-month change,,Headline inflation,FX depreciation (y/y),0.6773733276897251,322
+12-month change,,Headline inflation,Policy rate,0.689116822326923,276
+12-month change,,Headline inflation,91-day bill,0.7355850229054326,296
+12-month change,,Headline inflation,M2 growth (y/y),0.0431943855560274,283
+12-month change,,Headline inflation,PPI inflation (y/y),0.5462135870047087,218
+12-month change,,Food inflation,FX depreciation (y/y),0.6899058687636589,322
+12-month change,,Food inflation,Policy rate,0.640263093471374,276
+12-month change,,Food inflation,91-day bill,0.664058599611569,296
+12-month change,,Food inflation,M2 growth (y/y),0.0567440755442877,283
+12-month change,,Food inflation,PPI inflation (y/y),0.4462649220367808,218
+12-month change,,FX depreciation (y/y),Policy rate,0.3439082889906901,276
+12-month change,,FX depreciation (y/y),91-day bill,0.577243125542265,296
+12-month change,,FX depreciation (y/y),M2 growth (y/y),-0.0642198955131933,283
+12-month change,,FX depreciation (y/y),PPI inflation (y/y),0.6970819139816705,218
+12-month change,,Policy rate,91-day bill,0.6889647849324971,250
+12-month change,,Policy rate,M2 growth (y/y),0.2008312004383587,249
+12-month change,,Policy rate,PPI inflation (y/y),0.1693971527371115,218
+12-month change,,91-day bill,M2 growth (y/y),-0.1124132184702684,283
+12-month change,,91-day bill,PPI inflation (y/y),0.2827502650167169,192
+12-month change,,M2 growth (y/y),PPI inflation (y/y),0.0359069027039948,191
+cross-correlation (FX leads if k>0),-6,Headline inflation,FX depreciation (y/y),0.2479980112705473,328
+cross-correlation (FX leads if k>0),-5,Headline inflation,FX depreciation (y/y),0.3312443808498299,329
+cross-correlation (FX leads if k>0),-4,Headline inflation,FX depreciation (y/y),0.4141085448741743,330
+cross-correlation (FX leads if k>0),-3,Headline inflation,FX depreciation (y/y),0.4974870086893447,331
+cross-correlation (FX leads if k>0),-2,Headline inflation,FX depreciation (y/y),0.5779324531000201,332
+cross-correlation (FX leads if k>0),-1,Headline inflation,FX depreciation (y/y),0.65216262916163,333
+cross-correlation (FX leads if k>0),0,Headline inflation,FX depreciation (y/y),0.7182143826376045,334
+cross-correlation (FX leads if k>0),1,Headline inflation,FX depreciation (y/y),0.7672208980634713,333
+cross-correlation (FX leads if k>0),2,Headline inflation,FX depreciation (y/y),0.7911207032445912,332
+cross-correlation (FX leads if k>0),3,Headline inflation,FX depreciation (y/y),0.7977969462904605,331
+cross-correlation (FX leads if k>0),4,Headline inflation,FX depreciation (y/y),0.788741674417067,330
+cross-correlation (FX leads if k>0),5,Headline inflation,FX depreciation (y/y),0.7697698337722935,329
+cross-correlation (FX leads if k>0),6,Headline inflation,FX depreciation (y/y),0.7426177097041429,328

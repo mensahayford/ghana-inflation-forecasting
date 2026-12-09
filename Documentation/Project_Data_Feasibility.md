@@ -1,6 +1,6 @@
 # Data Feasibility Report (for academic topic approval)
 
-**Project title:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project title:** Ghana Inflation Analysis and Forecasting
 **Prepared:** 2026-12-01
 **Status:** dataset research and feasibility stage complete. The modelling stage followed on
 2026-12-08; its results are in `Documentation/Modelling_Report.md`. This document is retained as the

@@ -1,8 +1,104 @@
 # CHANGELOG
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Purpose:** chronological record of what was done, in which session, and what changed as a result.
 Newest entry first. Every entry must be verifiable from files in the project folder.
+
+---
+
+## 2026-12-09 - Session 5: completion - retitle, descriptive analysis, BI layer, academic report
+
+### Changed - the project title
+The project is now **Ghana Inflation Analysis and Forecasting** everywhere. The obsolete extended
+title was removed from 25 files by `Research/scripts/retitle_project.py`; a repository-wide scan
+finds no occurrence of it. Recorded as `DECISIONS.md` D-021.
+
+### Changed - the approval gate removed from the project rules
+`AGENTS.md` §2, §3, §11 and §12 were rewritten so that academic topic approval is treated as an
+institutional process running in parallel, not a development prerequisite. Every data-integrity
+prohibition is retained verbatim (no synthetic data, no imputation, no look-ahead, no derived series
+presented as official). Recorded as D-022.
+
+### Added - Notebook 07, descriptive evidence and robustness
+
+| Item | Detail |
+|---|---|
+| Notebook | `07_descriptive_and_robustness.ipynb`, 35 cells, 0 errors |
+| Builder | `Research/scripts/build_notebook_07.py` |
+| Statistics | Descriptive table per series, regime averages, ADF and KPSS, AR(1) with Newey-West SE, ACF to lag 36 |
+| Relationships | Correlations in levels and 12-month changes; cross-correlation of inflation against FX depreciation at lags -12..+12 |
+| Robustness | Four checks declared in D-024: later start 2015M01, directional accuracy, error stability by year, scale-free MASE |
+| Outputs | 13 CSVs in `Data/Processed/`, 5 figures in `Documentation/figures/` |
+
+Headline descriptive facts: n = 334, mean 16.96, SD 12.00, min 0.40, max 63.00 (2001M03);
+2022-2023 peak 54.1% (2022M12); latest 2026M10 = 5.5%, 12-month change -2.5 pp. AR(1) coefficient
+0.9834 (Newey-West SE 0.0253), half-life 41.5 months. ADF p = 0.057 and KPSS p = 0.100: neither test
+rejects its own null for the inflation rate. FX cross-correlation peaks at 0.798 when depreciation
+leads by three months.
+
+Robustness outcome: on the 2015M01+ window `base_drift` beats persistence by 17% at h=1 (DM
+p = 0.020) and 17% at h=3 (p = 0.055); ridge does not (p = 0.317 at h=1). Directional accuracy is
+0.658/0.650/0.642 for `base_drift` against about 0.49 for the trees. MASE ranks the models as MAE
+does. None of the four checks overturns the full-sample negative result.
+
+### Added - BI exports (`Data/BI/`) and Notebook 08
+
+| Item | Detail |
+|---|---|
+| Notebook | `08_bi_star_schema.ipynb`, 23 cells, 0 errors |
+| Builder | `Research/scripts/build_notebook_08.py` |
+| Schema | 6 dimensions + 11 fact tables + dictionary + manifest + relationship list |
+| Validation | 71 checks, all PASS (`Data/BI/_validation.csv`) |
+| Reconciliation | Scoreboard recomputed from the 7,290-row forecast fact; all 20 foreign keys resolve; row counts match the manifest |
+
+Gap handling in the BI layer: the non-food series carries 57 nulls inside coverage (69 overall,
+including 12 pre-1999 rows), and the nulls are never bridged. `base_drift` is absent at h=12, as in
+the source scoreboard. Recorded as D-023 together with the Power BI limitation.
+
+### Added - Power BI implementation guide
+
+`Documentation/PowerBI_Implementation_Guide.md`: star-schema description, 20 relationships, the DAX
+measure library (accuracy, error band, DM verdict, robustness, coverage, diagnostics), six page
+specifications, formatting rules, the build-and-reconcile checklist and the limitations. It states in
+its first paragraph that **no `.pbix` file exists**, because Power BI Desktop is not installed on the
+build machine. Nothing in the project claims a built dashboard.
+
+### Added - Academic report
+
+`Documentation/Academic_Report.md`: abstract, literature review, data, methodology, results with 13
+tables, discussion, limitations, conclusion and recommendations, 26 references and three appendices.
+Every quantitative claim is taken from `Data/Processed/` and is checked by the release gate. The
+literature citations were verified against publisher records (Adu & Marbuah 2011, SAJE 79(3);
+Ocran 2007, AERC RP 169; Sowa & Kwakye 1993, AERC RP 22; Cerqueira et al. 2020, Machine Learning 109).
+
+### Changed - the modelling report
+`Documentation/Modelling_Report.md` gained §10 "Descriptive evidence and robustness" and now has 15
+sections. It also gained the corrected count of significant comparisons: **16 of 37 at the 5% level,
+all losses** (an earlier note in one place said 0 of 37; the scoreboard always showed 16).
+
+### Fixed - verification and feature construction
+- `Research/scripts/verify_outputs.py`: the scoreboard merge compared a model *name* against a model
+  *key*; it now maps the key through `dim_model` before comparing. The gate was extended to 71
+  independent checks, including BI manifest row counts, BI foreign keys, scoreboard reconciliation,
+  notebook 07 execution and academic-report quotes.
+- `Research/scripts/build_notebook_04.py`: `base_known` now requires the base CPI to be present, so
+  26 pre-1999 rows are correctly `False`. Notebook 04 was rebuilt and re-executed (23 cells, 0
+  errors); usable origin counts are unchanged at 275/273/270/264.
+- `Research/scripts/build_notebook_08.py`: three BI validation expectations were corrected to match
+  the data (69 missing non-food overall versus 57 inside coverage; 76 regime cells, not 80; the
+  look-ahead figure is 45.5%, not 45.464).
+
+### Updated - continuity documents
+`PROJECT_STATUS.md`, `TODO.md`, `HANDOVER.md`, `DATA_INVENTORY.md`, `README.md` and this file now
+describe the completion state: eight notebooks, the BI layer, the academic report, the four revision
+decisions D-021..D-025, and the explicit absence of a `.pbix`. `DECISIONS.md` gained D-021 to D-025
+and `Research/scripts` gained `retitle_project.py` and `verify_outputs.py`.
+
+### Verification at close
+- Notebooks 01-08: 179 cells in total, 0 errors.
+- `Research/scripts/verify_outputs.py`: **71 passed, 0 failed**.
+- `Data/BI/_validation.csv`: 71 PASS.
+- Local-path scan: no `C:\Users\zacka` in any committed notebook or script.
 
 ---
 

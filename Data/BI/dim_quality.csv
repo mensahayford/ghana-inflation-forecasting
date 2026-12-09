@@ -1,0 +1,5 @@
+﻿quality_key,quality_status,meaning
+1,Official,Official GSS or BoG series with continuous coverage inside its span.
+2,Official - partial coverage,Official series with a known gap or a late start.
+3,Derived,Computed from an official series; not an official observation itself.
+4,Reference only,Present for audit; excluded from modelling and dashboard measures.

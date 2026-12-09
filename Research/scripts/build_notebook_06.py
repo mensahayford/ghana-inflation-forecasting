@@ -19,7 +19,7 @@ def code(s):
 
 md("""# 06 - Results, Diagnostics and What the Evidence Supports
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Depends on:** `forecast_log.csv`, `forecast_scoreboard.csv` from notebook 05
 
 ## Purpose
@@ -89,8 +89,8 @@ md("""The pattern is consistent and it is not flattering:
   is persistence restated and lands 0.002 pp ahead.
 * The two tree ensembles and ARIMA are **worse** than persistence at every horizon where they exist.
 
-That last point is the headline the project has to live with: the machine-learning leg of the title
-does not currently add forecasting value on this dataset.
+That last point is the headline the project has to live with: the flexible machine-learning models
+do not currently add forecasting value on this dataset, and two of them actively subtract it.
 """)
 
 md("""## 2. Does the answer depend on the inflation regime?

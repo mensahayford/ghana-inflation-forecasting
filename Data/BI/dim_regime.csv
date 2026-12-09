@@ -1,0 +1,6 @@
+﻿regime_key,regime,start_date,end_date,description,start_key,end_key,regime_order
+1,Pre-evaluation 1998-2009,1998-01,2009-12,Model-free history; headline inflation is observed from 1999M01.,199801,200912,1
+2,Calm 2010-2019,2010-01,2019-12,Low and stable inflation; every candidate model loses to persistence here.,201001,201912,2
+3,Pandemic 2020-2021,2020-01,2021-12,COVID-19 shock and the start of the global inflation surge.,202001,202112,3
+4,Crisis 2022-2023,2022-01,2023-12,Inflation peaks at 54.1%; drift-based forecasts do comparatively well.,202201,202312,4
+5,Disinflation 2024-2026,2024-01,2026-12,Inflation falls from about 23% to about 5.5%.,202401,202612,5

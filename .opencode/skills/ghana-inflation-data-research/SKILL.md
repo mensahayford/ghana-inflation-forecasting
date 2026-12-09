@@ -9,7 +9,7 @@ description: Research, locate, download, inspect, document and assess Ghanaian i
 
 Find and verify real historical economic datasets that can support:
 
-**Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning.**
+**Ghana Inflation Analysis and Forecasting.**
 
 The primary prediction target is Ghana's monthly headline inflation rate.
 

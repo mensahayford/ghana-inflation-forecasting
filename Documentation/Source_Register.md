@@ -1,6 +1,6 @@
 # Source Register
 
-**Project:** Ghana Inflation Analysis and Forecasting Using Business Intelligence and Machine Learning
+**Project:** Ghana Inflation Analysis and Forecasting
 **Purpose:** record exactly where every dataset came from, when it was accessed, and how it was verified.
 **Last updated:** 2026-12-01
 

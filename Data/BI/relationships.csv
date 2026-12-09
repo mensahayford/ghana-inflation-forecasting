@@ -1,0 +1,21 @@
+﻿from_table,from_column,to_table,to_column,cardinality
+fact_inflation_monthly,date_key,dim_date,date_key,many-to-one
+fact_indicators_monthly,date_key,dim_date,date_key,many-to-one
+fact_indicators_monthly,indicator_key,dim_indicator,indicator_key,many-to-one
+fact_coverage_monthly,date_key,dim_date,date_key,many-to-one
+fact_coverage_monthly,indicator_key,dim_indicator,indicator_key,many-to-one
+fact_forecast_results,origin_date_key,dim_date,date_key,many-to-one (inactive)
+fact_forecast_results,target_date_key,dim_date,date_key,many-to-one (active)
+fact_forecast_results,model_key,dim_model,model_key,many-to-one
+fact_forecast_results,horizon_key,dim_horizon,horizon_key,many-to-one
+fact_scoreboard,model_key,dim_model,model_key,many-to-one
+fact_scoreboard,horizon_key,dim_horizon,horizon_key,many-to-one
+fact_regime_scoreboard,regime_key,dim_regime,regime_key,many-to-one
+fact_regime_scoreboard,model_key,dim_model,model_key,many-to-one
+fact_regime_scoreboard,horizon_key,dim_horizon,horizon_key,many-to-one
+fact_error_distribution,model_key,dim_model,model_key,many-to-one
+fact_error_distribution,horizon_key,dim_horizon,horizon_key,many-to-one
+fact_robustness,model_key,dim_model,model_key,many-to-one
+fact_robustness,horizon_key,dim_horizon,horizon_key,many-to-one
+dim_indicator,quality_key,dim_quality,quality_key,many-to-one
+dim_date,regime_key,dim_regime,regime_key,many-to-one

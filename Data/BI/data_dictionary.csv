@@ -1,0 +1,125 @@
+﻿table,column,dtype,description
+dim_date,date_key,int64,Integer month key YYYYMM; joins to dim_date.date_key.
+dim_date,date,object,"Calendar month, ISO date of the first day."
+dim_date,year,int64,Calendar year.
+dim_date,quarter,int64,Calendar quarter.
+dim_date,month,int64,Calendar month number.
+dim_date,month_name,object,Full month name.
+dim_date,month_short,object,Three-letter month name.
+dim_date,year_month,object,YYYY-MM label.
+dim_date,regime,object,Descriptive regime label.
+dim_date,regime_key,int64,Joins to dim_regime.regime_key.
+dim_date,is_evaluation,int64,"1 from 2010M01, the first evaluation origin."
+dim_regime,regime_key,int64,Joins to dim_regime.regime_key.
+dim_regime,regime,object,Descriptive regime label.
+dim_regime,start_date,object,First month of the regime.
+dim_regime,end_date,object,Last month of the regime.
+dim_regime,description,object,What the row represents.
+dim_regime,start_key,int64,date_key of start_date.
+dim_regime,end_key,int64,date_key of end_date.
+dim_regime,regime_order,int64,Display order.
+dim_model,model_key,int64,Joins to dim_model.model_key.
+dim_model,model,object,Model identifier as used in the notebooks.
+dim_model,family,object,"Benchmark, Linear, Tree ensemble or Time series."
+dim_model,uses_ml,int64,1 for the two machine-learning models.
+dim_model,description,object,What the row represents.
+dim_horizon,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+dim_horizon,horizon_months,int64,Horizon in months.
+dim_horizon,label,object,Display label.
+dim_horizon,claim_level,object,"Primary, Secondary or Descriptive."
+dim_horizon,description,object,What the row represents.
+dim_indicator,indicator_key,int64,Joins to dim_indicator.indicator_key.
+dim_indicator,indicator,object,Human-readable indicator name.
+dim_indicator,panel_column,object,Source column in the analysis panel.
+dim_indicator,units,object,Measurement units.
+dim_indicator,definition,object,Definition from the panel dictionary.
+dim_indicator,source,object,Official source and compilation note.
+dim_indicator,quality_key,int64,Joins to dim_quality.quality_key.
+dim_indicator,coverage_start,object,First observed month.
+dim_indicator,coverage_end,object,Last observed month.
+dim_indicator,n_obs,int64,Observed months.
+dim_indicator,n_missing_inside_span,int64,Missing months inside the observed span.
+dim_indicator,notes,object,Quality caveat.
+dim_quality,quality_key,int64,Joins to dim_quality.quality_key.
+dim_quality,quality_status,object,Short quality label.
+dim_quality,meaning,object,What the quality label means.
+fact_inflation_monthly,date_key,int64,Integer month key YYYYMM; joins to dim_date.date_key.
+fact_inflation_monthly,cpi_all_index,float64,"All-items CPI, chain-linked index (2021 = 100)."
+fact_inflation_monthly,cpi_food_index,float64,"Food CPI, chain-linked index (2021 = 100)."
+fact_inflation_monthly,cpi_nonfood_index,float64,"Non-food CPI, chain-linked index (2021 = 100); 57-month gap left missing."
+fact_inflation_monthly,headline_inflation_yoy,float64,"Headline inflation, percent year-on-year; the prediction target."
+fact_inflation_monthly,headline_inflation_mom,float64,"Headline inflation, percent month-on-month."
+fact_inflation_monthly,food_inflation_yoy,float64,"Food inflation, percent year-on-year."
+fact_inflation_monthly,nonfood_inflation_yoy,float64,"Non-food inflation, percent year-on-year; 57-month gap left missing."
+fact_indicators_monthly,date_key,int64,Integer month key YYYYMM; joins to dim_date.date_key.
+fact_indicators_monthly,indicator_key,int64,Joins to dim_indicator.indicator_key.
+fact_indicators_monthly,value,float64,"Numeric value: an observation in fact_indicators_monthly, a metric value in fact_robustness."
+fact_coverage_monthly,date_key,int64,Integer month key YYYYMM; joins to dim_date.date_key.
+fact_coverage_monthly,indicator_key,int64,Joins to dim_indicator.indicator_key.
+fact_coverage_monthly,is_present,int64,"1 if the indicator has an observed value in that month, else 0."
+fact_forecast_results,forecast_key,int64,Surrogate key for one forecast row.
+fact_forecast_results,model_key,int64,Joins to dim_model.model_key.
+fact_forecast_results,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+fact_forecast_results,origin_date_key,int64,Month the forecast was made; joins to dim_date.date_key.
+fact_forecast_results,target_date_key,int64,Month being forecast; joins to dim_date.date_key.
+fact_forecast_results,y_true,float64,"Observed headline inflation at the target month, percent y/y."
+fact_forecast_results,y_hat,float64,"Forecast headline inflation, percent y/y."
+fact_forecast_results,error,float64,"y_true - y_hat, percentage points."
+fact_forecast_results,abs_error,float64,"Absolute error, percentage points."
+fact_forecast_results,sq_error,float64,Squared error.
+fact_forecast_results,n_train,float64,Training pairs used at that origin.
+fact_scoreboard,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+fact_scoreboard,model_key,int64,Joins to dim_model.model_key.
+fact_scoreboard,n_forecasts,int64,Forecasts behind the row.
+fact_scoreboard,mae,float64,"Mean absolute error, percentage points."
+fact_scoreboard,rmse,float64,"Root mean squared error, percentage points."
+fact_scoreboard,rel_mae_vs_persistence,float64,MAE divided by persistence MAE at the same horizon.
+fact_scoreboard,mean_error,float64,"Mean error (y_true - y_hat), percentage points."
+fact_scoreboard,dm_stat,float64,Diebold-Mariano statistic against persistence.
+fact_scoreboard,dm_pvalue,float64,Two-sided DM p-value; blank for persistence.
+fact_regime_scoreboard,regime_key,int64,Joins to dim_regime.regime_key.
+fact_regime_scoreboard,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+fact_regime_scoreboard,model_key,int64,Joins to dim_model.model_key.
+fact_regime_scoreboard,n_forecasts,int64,Forecasts behind the row.
+fact_regime_scoreboard,rel_mae,float64,MAE divided by persistence MAE in that regime and horizon.
+fact_lookahead,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+fact_lookahead,mae_real_time,float64,"Persistence MAE using y(t-1), the correct real-time information set."
+fact_lookahead,mae_lookahead,float64,"Persistence MAE using y(t), which was not published at the origin."
+fact_lookahead,ratio_lookahead_to_real_time,float64,Look-ahead MAE divided by real-time MAE.
+fact_lookahead,error_understated_pct,float64,Percent by which the look-ahead version understates the real-time error.
+fact_error_distribution,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+fact_error_distribution,model_key,int64,Joins to dim_model.model_key.
+fact_error_distribution,n,int64,Observations behind the row.
+fact_error_distribution,mae,float64,"Mean absolute error, percentage points."
+fact_error_distribution,rmse,float64,"Root mean squared error, percentage points."
+fact_error_distribution,bias,float64,"Mean error (y_true - y_hat), percentage points."
+fact_error_distribution,p05,float64,5th percentile of the error distribution.
+fact_error_distribution,p25,float64,25th percentile of the error distribution.
+fact_error_distribution,median,float64,Median error.
+fact_error_distribution,p75,float64,75th percentile of the error distribution.
+fact_error_distribution,p95,float64,95th percentile of the error distribution.
+fact_error_distribution,within_1pp,float64,Share of forecasts within 1 percentage point.
+fact_error_distribution,within_2pp,float64,Share of forecasts within 2 percentage points.
+fact_error_distribution,within_3pp,float64,Share of forecasts within 3 percentage points.
+fact_robustness,check,object,"Robustness check: later_start_2015, directional_accuracy, error_by_year, scale_free."
+fact_robustness,horizon_key,int64,Horizon in months; joins to dim_horizon.horizon_key.
+fact_robustness,model_key,int64,Joins to dim_model.model_key.
+fact_robustness,target_year,float64,"Calendar year of the target month, for the yearly check."
+fact_robustness,n,int64,Observations behind the row.
+fact_robustness,metric,object,Metric name inside a robustness check.
+fact_robustness,value,float64,"Numeric value: an observation in fact_indicators_monthly, a metric value in fact_robustness."
+fact_diagnostics,diagnostic,object,"ADF, KPSS, AR(1) coefficient, AR(1) half-life or ACF."
+fact_diagnostics,series,object,Series the diagnostic was computed on.
+fact_diagnostics,lag,float64,"Lag in months, where applicable."
+fact_diagnostics,statistic,float64,"Test statistic, coefficient or autocorrelation."
+fact_diagnostics,p_value,float64,p-value where the diagnostic has one.
+fact_diagnostics,ci_low,float64,Lower 95% band for an autocorrelation.
+fact_diagnostics,ci_high,float64,Upper 95% band for an autocorrelation.
+fact_diagnostics,n,int64,Observations behind the row.
+fact_diagnostics,note,object,Plain-language conclusion or qualification.
+fact_correlations,block,object,"Correlation block: levels, 12-month change or cross-correlation."
+fact_correlations,lag_months,float64,Positive = FX leads inflation by that many months.
+fact_correlations,var1,object,First variable in a pairwise correlation.
+fact_correlations,var2,object,Second variable in a pairwise correlation.
+fact_correlations,corr,float64,Pearson correlation.
+fact_correlations,n,int64,Observations behind the row.
